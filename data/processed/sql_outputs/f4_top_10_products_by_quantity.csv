@@ -1,0 +1,11 @@
+volume_rank,product_id,product_name,category,subcategory,brand,catalog_unit_price,units_sold,units_returned,net_units_sold,net_revenue
+1,PRD-1117,DermaPure Classic Beard Balm Kit,Beauty & Personal Care,Fragrance & Grooming,DermaPure,56.68,1891,16,1875,100978.19
+2,PRD-1105,SilkRoot Classic Scalp Scrub,Beauty & Personal Care,Haircare,SilkRoot,28.07,1897,33,1864,49842.62
+3,PRD-1093,VelvetLeaf Classic Vitamin C Drops,Beauty & Personal Care,Skincare,VelvetLeaf,58.72,1845,27,1818,101335.94
+4,PRD-1103,PureStrand Heritage Argan Hair Oil,Beauty & Personal Care,Haircare,PureStrand,58.22,1808,26,1782,99151.89
+5,PRD-1119,AuraLab Everyday Travel Atomizer,Beauty & Personal Care,Fragrance & Grooming,AuraLab,44.29,1787,9,1778,75250.92
+6,PRD-1116,CedarStone Essential Eau de Parfum,Beauty & Personal Care,Fragrance & Grooming,CedarStone,44.12,1808,33,1775,74710.6
+7,PRD-1110,GlowBotanics Heritage Scalp Scrub,Beauty & Personal Care,Haircare,GlowBotanics,27.2,1796,28,1768,45739.52
+8,PRD-1114,NoirEssence Smart Travel Atomizer,Beauty & Personal Care,Fragrance & Grooming,NoirEssence,48.86,1795,32,1763,82025.8
+9,PRD-1092,DermaPure Essential Barrier Moisturizer,Beauty & Personal Care,Skincare,DermaPure,51.0,1784,24,1760,86105.85
+10,PRD-1111,AuraLab Compact Eau de Parfum,Beauty & Personal Care,Fragrance & Grooming,AuraLab,34.11,1763,31,1732,56001.91

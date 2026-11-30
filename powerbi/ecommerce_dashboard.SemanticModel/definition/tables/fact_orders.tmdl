@@ -1,0 +1,67 @@
+table fact_orders
+	lineageTag: 6da6b0ef-8e8c-5006-b833-80abc8992b9d
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: 0baf748a-e9c7-53f8-9630-468a6dd5cf62
+		sourceColumn: order_id
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: f3c04f68-765f-576a-bf54-15acf31a150e
+		sourceColumn: customer_id
+
+	column order_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cdf72f67-c17d-5de2-9c25-41af8315d97f
+		sourceColumn: order_date
+
+	column order_status
+		dataType: string
+		summarizeBy: none
+		lineageTag: 778999de-bc7a-5fb7-92be-7bf9c6476e83
+		sourceColumn: order_status
+
+	column payment_method
+		dataType: string
+		summarizeBy: none
+		lineageTag: b899d1bd-0629-5403-af25-cff8e974f15f
+		sourceColumn: payment_method
+
+	column shipping_cost
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		lineageTag: ff9a3838-8835-5b14-ae0a-6a6f58c342bc
+		sourceColumn: shipping_cost
+
+	column shipping_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6bb11a62-ed5a-5381-a94a-1ed0f2f61c19
+		sourceColumn: shipping_date
+
+	column delivery_status
+		dataType: string
+		summarizeBy: none
+		lineageTag: 626d6298-fb8a-5d14-a5bc-b89765d5a7ba
+		sourceColumn: delivery_status
+
+	column customer_order_type
+		dataType: string
+		summarizeBy: none
+		lineageTag: ab94c62f-ebb1-5de3-923f-805dae28b43e
+		sourceColumn: customer_order_type
+
+	partition fact_orders = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("D:\\ECOMPD\\data\\processed\\powerbi_star_schema\\fact_orders.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"order_id", type text}, {"customer_id", type text}, {"order_date", type date}, {"order_status", type text}, {"payment_method", type text}, {"shipping_cost", type number}, {"shipping_date", type date}, {"delivery_status", type text}, {"customer_order_type", type text}})
+			in
+				#"Changed Type"

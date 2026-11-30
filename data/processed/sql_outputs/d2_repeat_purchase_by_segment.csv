@@ -1,0 +1,4 @@
+customer_segment,total_customers,repeat_customers,repeat_purchase_rate_pct,avg_orders_per_customer,avg_days_between_purchases,repeat_customer_revenue,repeat_revenue_share_pct
+Home Office,4403,2700,61.32,3.32,114.5,3049079.86,85.82
+Consumer,11292,6862,60.77,3.27,116.4,7641467.76,85.27
+Corporate,2542,1525,59.99,3.63,117.3,5459619.62,84.5

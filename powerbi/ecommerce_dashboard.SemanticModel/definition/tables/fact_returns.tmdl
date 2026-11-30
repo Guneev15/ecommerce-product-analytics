@@ -1,0 +1,68 @@
+table fact_returns
+	lineageTag: 0afc95c9-bc7b-5fd4-bd70-930273666b80
+
+	column return_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: 719324bc-d6ae-596f-b65e-637b5b4b3d91
+		sourceColumn: return_id
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9a1ec728-3a54-5692-a110-ed979f615f56
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: d33f01dc-2046-508d-86a1-f9fd56530f4a
+		sourceColumn: order_item_id
+
+	column product_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: ef396ab2-10ef-5900-bab7-81710d829a97
+		sourceColumn: product_id
+
+	column return_quantity
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: d89c57e1-3ca6-5ba7-a6a9-cec498e2ca86
+		sourceColumn: return_quantity
+
+	column return_amount
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		lineageTag: d2bcad19-e7ac-5faf-8cf6-fb82978ae01b
+		sourceColumn: return_amount
+
+	column return_status
+		dataType: string
+		summarizeBy: none
+		lineageTag: 830bb7d7-fc12-5a22-a113-0a892a88c44f
+		sourceColumn: return_status
+
+	column return_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ba794cf4-8f40-5cef-9d2d-1259bc604d1f
+		sourceColumn: return_date
+
+	column return_reason
+		dataType: string
+		summarizeBy: none
+		lineageTag: 402c417c-1696-5875-8b87-289738766837
+		sourceColumn: return_reason
+
+	partition fact_returns = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("D:\\ECOMPD\\data\\processed\\powerbi_star_schema\\fact_returns.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"return_id", type text}, {"order_id", type text}, {"order_item_id", type text}, {"product_id", type text}, {"return_quantity", Int64.Type}, {"return_amount", type number}, {"return_status", type text}, {"return_date", type date}, {"return_reason", type text}})
+			in
+				#"Changed Type"

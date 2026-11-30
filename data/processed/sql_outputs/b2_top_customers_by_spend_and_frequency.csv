@@ -1,0 +1,26 @@
+spend_rank,frequency_rank,customer_id,customer_name,customer_segment,location,total_orders,total_units,historical_clv,customer_aov,first_purchase_date,last_purchase_date,avg_days_between_orders
+1,288,CUST-112536,Ryan Nguyen,Corporate,"Denver, CO",11,97,14426.61,1311.51,2024-01-16,2025-09-19,61.2
+2,2,CUST-109057,Emily White,Corporate,"Boston, MA",14,121,13522.68,965.91,2024-04-05,2025-12-03,46.7
+3,289,CUST-108212,Omar Perez,Corporate,"Miami, FL",11,109,12967.34,1178.85,2024-05-04,2025-11-19,56.4
+4,290,CUST-103691,Emma Patel,Corporate,"San Francisco, CA",11,124,12806.87,1164.26,2024-03-14,2025-10-21,58.6
+5,2482,CUST-103637,Oliver Nguyen,Corporate,"Seattle, WA",6,68,12717.55,2119.59,2024-03-20,2025-06-12,89.8
+6,291,CUST-110063,Daniel Moore,Corporate,"Boston, MA",11,100,12633.57,1148.51,2024-05-23,2025-11-15,54.1
+7,12,CUST-118438,Ava Torres,Corporate,"Denver, CO",13,148,12489.29,960.71,2024-03-16,2025-12-26,54.2
+8,56,CUST-103721,Evelyn Davis,Corporate,"Houston, TX",12,96,12414.88,1034.57,2024-03-14,2025-10-12,52.5
+9,2483,CUST-117892,Elijah Torres,Corporate,"New York, NY",6,82,12388.0,2064.67,2024-03-14,2024-12-29,58.0
+10,13,CUST-117719,Ryan Lee,Corporate,"Austin, TX",13,129,12114.78,931.91,2024-04-07,2025-12-01,50.3
+11,2484,CUST-104855,Mei Taylor,Corporate,"Atlanta, GA",6,66,11885.15,1980.86,2024-02-07,2025-04-16,86.8
+12,3,CUST-112641,Amelia Taylor,Corporate,"Phoenix, AZ",14,142,11654.35,832.45,2024-01-26,2025-12-12,52.8
+13,57,CUST-118249,Charlotte Hernandez,Corporate,"Houston, TX",12,88,11622.94,968.58,2024-01-13,2025-12-29,65.1
+14,58,CUST-111080,Emma King,Corporate,"New York, NY",12,121,11433.84,952.82,2024-04-11,2025-12-15,55.7
+15,14,CUST-100131,Oliver Jackson,Corporate,"Seattle, WA",13,127,11420.82,878.52,2024-09-10,2025-12-19,38.8
+16,4,CUST-109820,Daniel Anderson,Corporate,"Los Angeles, CA",14,126,11412.88,815.21,2024-04-13,2025-12-23,47.6
+17,15,CUST-107750,Harper Garcia,Corporate,"Denver, CO",13,93,11392.1,876.32,2024-03-13,2025-11-19,51.3
+18,16,CUST-113417,Lucas King,Corporate,"Boston, MA",13,139,11104.52,854.19,2024-01-25,2025-12-22,58.1
+19,59,CUST-107404,Sebastian Wilson,Corporate,"Atlanta, GA",12,134,11070.73,922.56,2024-08-02,2025-12-21,46.0
+20,3317,CUST-111970,Nadia Brown,Corporate,"San Francisco, CA",5,72,11067.22,2213.44,2024-01-31,2025-04-12,109.3
+21,17,CUST-116741,Noah Lee,Corporate,"Miami, FL",13,118,11017.31,847.49,2024-03-01,2025-12-24,55.3
+22,292,CUST-103656,Aiden Wilson,Corporate,"San Francisco, CA",11,92,10901.79,991.07,2024-08-21,2025-12-11,47.7
+23,293,CUST-107447,Daniel Wright,Corporate,"Houston, TX",11,116,10864.18,987.65,2024-05-12,2025-09-06,48.2
+24,5,CUST-100766,Jack Thompson,Corporate,"New York, NY",14,120,10647.37,760.53,2024-03-13,2025-12-12,49.2
+25,60,CUST-101149,Charlotte King,Corporate,"Los Angeles, CA",12,125,10482.76,873.56,2024-03-06,2025-11-29,57.5

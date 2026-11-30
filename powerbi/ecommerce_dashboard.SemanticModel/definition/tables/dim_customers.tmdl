@@ -1,0 +1,128 @@
+table dim_customers
+	lineageTag: 13a137d6-b34f-50c1-8202-668baf01dd49
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8235b392-c68e-527b-8578-4bcf3d922b4b
+		sourceColumn: customer_id
+
+	column customer_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: 90c1b490-1dba-593a-ac67-860143eb0800
+		sourceColumn: customer_name
+
+	column location
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3e688610-d569-5e2d-b1c3-29599b5dd80a
+		sourceColumn: location
+
+	column registration_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1c25ad31-59ff-5261-92db-c8b2f0a65076
+		sourceColumn: registration_date
+
+	column customer_segment
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3c35f059-0c64-5915-87dd-6968af8aab01
+		sourceColumn: customer_segment
+
+	column first_purchase_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2eccb2d0-0ae0-5b3b-82e2-0bcf42e11e0d
+		sourceColumn: first_purchase_date
+
+	column last_purchase_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 384777f4-d8d1-5dcc-850d-4ccf78620a99
+		sourceColumn: last_purchase_date
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: c236b1f7-5b4c-5d81-a4ad-c1f58608c0cb
+		sourceColumn: recency_days
+
+	column frequency
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: ae89faff-7a11-5e16-b96d-b8206015491f
+		sourceColumn: frequency
+
+	column monetary
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		lineageTag: edae5be2-2d91-5154-942b-fe586648d6a1
+		sourceColumn: monetary
+
+	column r_score
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 71622102-492b-5150-b408-a9699570ef3c
+		sourceColumn: r_score
+
+	column f_score
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 4ffea6e6-c8b0-5384-bf23-062879fdbc5e
+		sourceColumn: f_score
+
+	column m_score
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 41c2cb3b-2b36-58e7-963b-6466580b332f
+		sourceColumn: m_score
+
+	column rfm_cell
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6e61c5ef-88cc-5c50-91c1-7e18696d0a2b
+		sourceColumn: rfm_cell
+
+	column rfm_segment
+		dataType: string
+		summarizeBy: none
+		lineageTag: ed0f995d-ac0f-572a-8138-1fb68b11797e
+		sourceColumn: rfm_segment
+
+	column avg_days_between_orders
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		lineageTag: e49a1e3e-10ee-53f5-8dd3-6d2856ea71a9
+		sourceColumn: avg_days_between_orders
+
+	column is_repeat_customer
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 8c1d7719-6da0-5d20-9ef8-3e75daf413ed
+		sourceColumn: is_repeat_customer
+
+	column cohort_month
+		dataType: string
+		summarizeBy: none
+		lineageTag: 58c37952-9cfd-5b95-84b1-3f37051aa782
+		sourceColumn: cohort_month
+
+	partition dim_customers = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("D:\\ECOMPD\\data\\processed\\powerbi_star_schema\\dim_customers.csv"), [Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"customer_id", type text}, {"customer_name", type text}, {"location", type text}, {"registration_date", type date}, {"customer_segment", type text}, {"first_purchase_date", type date}, {"last_purchase_date", type date}, {"recency_days", Int64.Type}, {"frequency", Int64.Type}, {"monetary", type number}, {"r_score", Int64.Type}, {"f_score", Int64.Type}, {"m_score", Int64.Type}, {"rfm_cell", type text}, {"rfm_segment", type text}, {"avg_days_between_orders", type number}, {"is_repeat_customer", Int64.Type}, {"cohort_month", type text}})
+			in
+				#"Changed Type"

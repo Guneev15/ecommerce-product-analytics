@@ -1,0 +1,4 @@
+customer_segment,repeat_order_transitions,avg_days_between_purchases,min_days_gap,max_days_gap
+Corporate,6676,81.4,1,698
+Home Office,10206,84.2,1,695
+Consumer,25599,85.8,1,689

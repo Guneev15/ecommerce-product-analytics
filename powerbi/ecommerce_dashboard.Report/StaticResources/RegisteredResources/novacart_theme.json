@@ -1,0 +1,32 @@
+{
+  "name": "NovaCart Executive Analytics Theme",
+  "dataColors": [
+    "#14213D",
+    "#2878B5",
+    "#16A6A1",
+    "#E07A5F",
+    "#F2CC8F",
+    "#697586",
+    "#3D5A80",
+    "#98C1D9"
+  ],
+  "background": "#F5F7FA",
+  "foreground": "#14213D",
+  "tableAccent": "#2878B5",
+  "good": "#16A6A1",
+  "neutral": "#697586",
+  "bad": "#D64550",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 8 }],
+        "title": [{
+          "fontColor": { "solid": { "color": "#14213D" } },
+          "fontSize": 12,
+          "fontFamily": "Segoe UI Semibold"
+        }]
+      }
+    }
+  }
+}

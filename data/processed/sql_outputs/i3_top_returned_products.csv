@@ -1,0 +1,16 @@
+product_id,product_name,category,subcategory,units_sold,units_returned,unit_return_rate_pct,return_losses,net_revenue
+PRD-1089,StridePro Compact Slip-On Walker,Apparel & Footwear,Athletic Footwear,1066,131,12.29,11024.09,78879.75
+PRD-1086,NorthPeak Heritage Road Runner Shoe,Apparel & Footwear,Athletic Footwear,1052,124,11.79,4278.07,31545.24
+PRD-1068,CottonCraft Smart Merino Sweater,Apparel & Footwear,Men's Apparel,1023,117,11.44,8089.2,62589.6
+PRD-1071,Loom & Aura Everyday Linen Blazer,Apparel & Footwear,Women's Apparel,1110,124,11.17,6562.46,52505.32
+PRD-1079,Loom & Aura Prime Cashmere Cardigan,Apparel & Footwear,Women's Apparel,1132,126,11.13,7498.25,59784.25
+PRD-1070,NorthPeak Essential Performance Tee,Apparel & Footwear,Men's Apparel,1076,117,10.87,13598.97,112425.93
+PRD-1075,Loom & Aura Essential Active Leggings,Apparel & Footwear,Women's Apparel,1123,120,10.69,12711.79,105922.36
+PRD-1084,PeakRun Prime Slip-On Walker,Apparel & Footwear,Athletic Footwear,1145,121,10.57,9083.8,75807.71
+PRD-1082,NorthPeak Compact Trail Grip Sneaker,Apparel & Footwear,Athletic Footwear,1143,115,10.06,9702.05,86547.75
+PRD-1088,PeakRun Classic Court Trainer,Apparel & Footwear,Athletic Footwear,1054,106,10.06,6806.52,61635.94
+PRD-1064,CottonCraft Classic Quilted Vest,Apparel & Footwear,Men's Apparel,1193,120,10.06,4466.42,40112.05
+PRD-1073,VeloStyle Smart High-Rise Trousers,Apparel & Footwear,Women's Apparel,1185,116,9.79,4140.15,38633.5
+PRD-1081,StridePro Classic Road Runner Shoe,Apparel & Footwear,Athletic Footwear,1104,107,9.69,5593.72,51677.38
+PRD-1065,UrbanThread Compact Performance Tee,Apparel & Footwear,Men's Apparel,1105,107,9.68,5527.5,52313.25
+PRD-1063,VeloStyle Essential Merino Sweater,Apparel & Footwear,Men's Apparel,1155,110,9.52,2851.74,26786.76

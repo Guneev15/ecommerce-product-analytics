@@ -1,0 +1,18 @@
+metric,value,notes
+Raw row count,128125,Initial ingested records from data/raw/ecommerce_raw.csv
+Exact duplicates removed,450,Full-row duplicates dropped
+Duplicate order_item_id removed,0,Key-level duplicate line items dropped
+String currency prices parsed,65,Stripped '$' and commas from unit_price
+Categories standardized,3191,Trimmed whitespace & applied Title Case
+Payment methods standardized,1896,Trimmed whitespace & applied canonical labels
+Corrupt rows quarantined,110,Removed non-positive quantity or unit_price records
+Missing customer_location imputed,957,"Backfilled via customer_id, fallback 'Unknown'"
+Missing payment_method imputed,638,Backfilled via order_id / customer mode
+Missing shipping_date repaired,120,Completed orders imputed with order_date + 2d
+Invalid shipping_date < order_date fixed,45,Completed orders reset to order_date + 2d
+Recalculated total_sales mismatches,665,"Recomputed round(quantity * unit_price * (1 - discount), 2)"
+Retained legitimate P99+ outliers,1261,Valid high-ticket / Corporate orders > $1095.34
+Clean row count,127565,Final validated order line items
+Clean unique orders,62994,Distinct order_id values
+Clean unique customers,18500,Distinct customer_id values
+Clean unique products,180,Distinct product_id values

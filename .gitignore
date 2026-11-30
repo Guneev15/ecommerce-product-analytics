@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Local SQLite database binary (rebuilt reproducibly via scripts)
+data/processed/*.db
+data/processed/*.sqlite
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local temp directory on Drive D
+.tmp/
+
+# Test caches
+.pytest_cache/
+.coverage
+htmlcov/

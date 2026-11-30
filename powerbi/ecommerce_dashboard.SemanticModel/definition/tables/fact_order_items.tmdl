@@ -1,0 +1,83 @@
+table fact_order_items
+	lineageTag: 7d6eed51-b9f5-58a9-b987-06b5b86d3a32
+
+	column order_item_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: 09b2c688-8600-5d6e-9f10-f17e215f3536
+		sourceColumn: order_item_id
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5f8c7967-3888-5ace-a236-1f7a15fd1277
+		sourceColumn: order_id
+
+	column product_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: 1710a7ae-9a72-5dd2-84d2-a1543734594e
+		sourceColumn: product_id
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: bd4b0a78-5522-5b89-99b0-9874ceb02e18
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		lineageTag: 7d6ff415-061c-52a4-a688-5ea8f62bf7f9
+		sourceColumn: unit_price
+
+	column discount
+		dataType: double
+		formatString: 0.00
+		summarizeBy: sum
+		lineageTag: 8d047592-c9d7-5697-9e6d-994dfd4472b6
+		sourceColumn: discount
+
+	column total_sales
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		lineageTag: 662044ae-ec0e-5e5f-98a7-509d4bd9f872
+		sourceColumn: total_sales
+
+	column net_sales
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		lineageTag: a4d870ef-49b3-5ac2-b257-87fffa098892
+		sourceColumn: net_sales
+
+	column order_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f5f9c411-19af-56a9-8d11-e90417858270
+		sourceColumn: order_date
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: 364c08b8-4abd-54a0-8530-46193f3d7d07
+		sourceColumn: customer_id
+
+	column order_status
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4d4cc3a0-1cd4-5c77-95cf-61065106ee4e
+		sourceColumn: order_status
+
+	partition fact_order_items = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("D:\\ECOMPD\\data\\processed\\powerbi_star_schema\\fact_order_items.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"order_item_id", type text}, {"order_id", type text}, {"product_id", type text}, {"quantity", Int64.Type}, {"unit_price", type number}, {"discount", type number}, {"total_sales", type number}, {"net_sales", type number}, {"order_date", type date}, {"customer_id", type text}, {"order_status", type text}})
+			in
+				#"Changed Type"

@@ -1,0 +1,11 @@
+bottom_rank,product_id,product_name,category,subcategory,catalog_unit_price,qualifying_orders,units_sold,net_revenue,unit_return_rate_pct
+1,PRD-1162,PressCraft Essential Nordic Cooking,Books & Media,Fiction & Lifestyle,12.95,573,1058,12687.1,2.27
+2,PRD-1159,PressCraft Compact Python Patterns,Books & Media,Business & Tech Books,14.16,553,1050,13854.1,1.9
+3,PRD-1154,VertexPress Prime Python Patterns,Books & Media,Business & Tech Books,15.93,505,964,14349.66,2.7
+4,PRD-1177,DeskStudio Everyday Fountain Pen Set,Books & Media,Stationery & Planners,15.13,514,1007,14402.95,0.7
+5,PRD-1169,HarborBooks Essential Minimalist Living,Books & Media,Fiction & Lifestyle,15.09,525,1027,14695.38,0.49
+6,PRD-1164,MapleHouse Compact Minimalist Living,Books & Media,Fiction & Lifestyle,15.32,546,1038,15027.26,0.67
+7,PRD-1179,InkCraft Smart Archival Sticky Tabs,Books & Media,Stationery & Planners,18.18,500,918,15749.11,0.98
+8,PRD-1155,PressCraft Smart Decision Science,Books & Media,Business & Tech Books,16.89,527,986,15767.69,0.91
+9,PRD-1168,MapleHouse Heritage Coastal Mystery,Books & Media,Fiction & Lifestyle,17.78,501,961,16029.35,1.25
+10,PRD-1178,PageTurner Prime Weekly Desk Planner,Books & Media,Stationery & Planners,14.83,609,1167,16238.97,1.71

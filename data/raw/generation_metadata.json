@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "date_range": [
+    "2024-01-01",
+    "2025-12-31"
+  ],
+  "raw_rows": 128125,
+  "unique_order_ids_raw": 63008,
+  "unique_customer_ids_raw": 18500,
+  "unique_product_ids_raw": 180,
+  "anomalies_injected": {
+    "clean_generated_rows": 127675,
+    "missing_customer_location": 957,
+    "missing_payment_method": 638,
+    "missing_shipping_date_on_completed": 120,
+    "inconsistent_text_formatting_rows": 5087,
+    "string_currency_unit_price": 65,
+    "corrupted_total_sales": 80,
+    "invalid_shipping_before_order": 45,
+    "corrupt_quantity_rows": 75,
+    "corrupt_negative_price_rows": 35,
+    "injected_exact_duplicates": 450,
+    "final_raw_row_count": 128125
+  }
+}

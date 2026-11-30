@@ -1,0 +1,101 @@
+table dim_date
+	dataCategory: Time
+	lineageTag: 25bad0f1-c84c-5f4b-8dd0-be2114427239
+
+	column date_key
+		dataType: string
+		summarizeBy: none
+		lineageTag: cd7647ce-37c4-54ec-b684-a7de8107d108
+		sourceColumn: date_key
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 26767f1e-5f2e-5e42-b572-da3d19c92db5
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 7b3bd2eb-71b7-5a09-8d5f-57b3f123d294
+		sourceColumn: year
+
+	column quarter_num
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 41749669-857a-5afa-8b36-94bc9fd562a6
+		sourceColumn: quarter_num
+
+	column year_quarter
+		dataType: string
+		summarizeBy: none
+		lineageTag: e0e8211a-fc22-5249-b983-11df05a81920
+		sourceColumn: year_quarter
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: a653c11c-c20f-5923-b4cc-6e996436ea53
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		summarizeBy: none
+		sortByColumn: month_num
+		lineageTag: 2ee344b2-623a-5446-a432-315c8f246d19
+		sourceColumn: month_name
+
+	column month_full_name
+		dataType: string
+		summarizeBy: none
+		sortByColumn: month_num
+		lineageTag: dbc7c37a-577f-5634-9a73-d828c2f15b66
+		sourceColumn: month_full_name
+
+	column year_month
+		dataType: string
+		summarizeBy: none
+		lineageTag: d610fb31-7fd4-5d03-8596-dd384b0ee965
+		sourceColumn: year_month
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: b404a455-cd94-5810-8e85-74bd45387c0b
+		sourceColumn: week_of_year
+
+	column day_of_week_num
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: df0750b7-1d87-5306-8016-3adb65d33680
+		sourceColumn: day_of_week_num
+
+	column day_of_week_name
+		dataType: string
+		summarizeBy: none
+		sortByColumn: day_of_week_num
+		lineageTag: 3e25c426-f72b-51d5-8bc5-cdc4e005a1a2
+		sourceColumn: day_of_week_name
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 1506a207-e04e-515d-8bbc-ee4fc8ebffa6
+		sourceColumn: is_weekend
+
+	partition dim_date = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("D:\\ECOMPD\\data\\processed\\powerbi_star_schema\\dim_date.csv"), [Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"date_key", type text}, {"date", type date}, {"year", Int64.Type}, {"quarter_num", Int64.Type}, {"year_quarter", type text}, {"month_num", Int64.Type}, {"month_name", type text}, {"month_full_name", type text}, {"year_month", type text}, {"week_of_year", Int64.Type}, {"day_of_week_num", Int64.Type}, {"day_of_week_name", type text}, {"is_weekend", Int64.Type}})
+			in
+				#"Changed Type"

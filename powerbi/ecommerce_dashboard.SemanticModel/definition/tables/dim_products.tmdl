@@ -1,0 +1,49 @@
+table dim_products
+	lineageTag: baaa353e-889e-598c-9851-7f5b61d8ff58
+
+	column product_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: 1a1096e9-c126-5681-9d11-a836a05e3e6d
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: cc877620-d3b5-54a0-ba09-c125a87cfc4b
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		summarizeBy: none
+		lineageTag: 01fd805b-94bb-59ef-9f0c-d843f6ed16cb
+		sourceColumn: category
+
+	column subcategory
+		dataType: string
+		summarizeBy: none
+		lineageTag: 14426a16-0b49-52a4-bc52-8872f89c4252
+		sourceColumn: subcategory
+
+	column brand
+		dataType: string
+		summarizeBy: none
+		lineageTag: 70c1870f-62dd-594b-803c-e8fbda02f002
+		sourceColumn: brand
+
+	column unit_price
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		lineageTag: c5049be5-5ac1-5e83-b41c-9a48b0f67145
+		sourceColumn: unit_price
+
+	partition dim_products = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("D:\\ECOMPD\\data\\processed\\powerbi_star_schema\\dim_products.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"product_id", type text}, {"product_name", type text}, {"category", type text}, {"subcategory", type text}, {"brand", type text}, {"unit_price", type number}})
+			in
+				#"Changed Type"

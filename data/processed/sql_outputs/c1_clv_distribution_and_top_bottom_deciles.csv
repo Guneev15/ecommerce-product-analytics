@@ -1,0 +1,2 @@
+total_customers,mean_clv,median_clv,min_clv,max_clv,total_clv_revenue,top_10_pct_avg_clv,top_10_pct_revenue,top_10_pct_revenue_share_pct,bottom_10_pct_avg_clv,bottom_10_pct_revenue,bottom_10_pct_revenue_share_pct
+18237,1040.45,614.99,0.0,14426.61,18974742.08,3998.46,7289192.8,38.42,49.16,89659.73,0.47

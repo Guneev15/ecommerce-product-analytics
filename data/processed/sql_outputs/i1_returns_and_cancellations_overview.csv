@@ -1,0 +1,2 @@
+total_all_orders,completed_orders,cancelled_orders,cancellation_rate_pct,cancelled_gross_value,delivered_units,returned_units,unit_return_rate_pct,orders_with_returns,order_return_rate_pct,gross_completed_sales,return_revenue_lost,revenue_return_rate_pct
+62994,60718,2276,3.61,735881.52,213332,7919,3.71,5664,9.33,19775104.66,800362.58,4.05

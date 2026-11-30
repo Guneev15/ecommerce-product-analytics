@@ -1,0 +1,149 @@
+table _Measures
+	lineageTag: 8accc5db-aeb8-584d-87da-aa9b5dd2da74
+
+	measure 'Total Revenue' = CALCULATE(SUM(fact_order_items[net_sales]), fact_orders[order_status] = "Completed")
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: 8b8194b2-56c2-5202-9e3a-857e29d06c3f
+
+	measure 'Gross Completed Sales' = CALCULATE(SUM(fact_order_items[total_sales]), fact_orders[order_status] = "Completed")
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: dc69f6a4-6f5c-51fa-bfed-06c6b2d55701
+
+	measure 'Total Orders' = CALCULATE(DISTINCTCOUNT(fact_orders[order_id]), fact_orders[order_status] = "Completed")
+		formatString: #,0
+		lineageTag: a0c7f9f1-25d6-549d-9a31-8a3a38ca5d30
+
+	measure 'Total Customers' = CALCULATE(DISTINCTCOUNT(fact_orders[customer_id]), fact_orders[order_status] = "Completed")
+		formatString: #,0
+		lineageTag: 0a393210-fe6f-5d68-a5f5-dc97cf92dd7b
+
+	measure 'Total Units Ordered' = CALCULATE(SUM(fact_order_items[quantity]), fact_orders[order_status] = "Completed")
+		formatString: #,0
+		lineageTag: 98e6b1f2-9cc2-5fb4-baca-134d0a3eb3c0
+
+	measure 'Total Units Returned' = SUM(fact_returns[return_quantity])
+		formatString: #,0
+		lineageTag: d1dfc9c5-4ef5-530d-bd36-b3a7be9f1a29
+
+	measure 'Net Units Sold' = [Total Units Ordered] - [Total Units Returned]
+		formatString: #,0
+		lineageTag: f5857870-af57-5e83-9fa3-4d3df5ad9062
+
+	measure 'Average Order Value' = DIVIDE([Total Revenue], [Total Orders], 0)
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: 9ad611fa-53ce-5cb4-b7e6-8656cee59672
+
+	measure 'Revenue per Customer' = DIVIDE([Total Revenue], [Total Customers], 0)
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: 1b7f0f66-0558-5d6e-b373-a6aec59399c3
+
+	measure 'Average Purchase Frequency' = DIVIDE([Total Orders], [Total Customers], 0)
+		formatString: 0.00
+		lineageTag: 485b525a-965c-5928-89cc-e88ae319ae78
+
+	measure 'Average CLV (Historical)' = AVERAGEX(FILTER(VALUES(dim_customers[customer_id]), CALCULATE([Total Orders]) >= 1), CALCULATE([Total Revenue]))
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: cfb20467-de99-5a7e-8c7c-b2d53f738d94
+
+	measure 'Repeat Customers' = CALCULATE(DISTINCTCOUNT(dim_customers[customer_id]), dim_customers[is_repeat_customer] = 1, FILTER(VALUES(dim_customers[customer_id]), CALCULATE([Total Orders]) >= 1))
+		formatString: #,0
+		lineageTag: c67b919c-ad1a-5c79-b372-c21e690cdf0c
+
+	measure 'First-Time Only Customers' = [Total Customers] - [Repeat Customers]
+		formatString: #,0
+		lineageTag: 0c58bf64-5b33-57d4-aad6-78d8b4789acc
+
+	measure 'Repeat Purchase Rate' = DIVIDE([Repeat Customers], [Total Customers], 0)
+		formatString: 0.00%
+		lineageTag: 71c36f40-8630-5866-b0ec-2f9d78b59e91
+
+	measure 'Repeat Customer Revenue' = CALCULATE([Total Revenue], dim_customers[is_repeat_customer] = 1)
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: a97deff8-ddf6-548c-9276-03e2564dae89
+
+	measure 'Repeat Revenue Share %' = DIVIDE([Repeat Customer Revenue], [Total Revenue], 0)
+		formatString: 0.00%
+		lineageTag: 794a035d-d420-587d-ad91-50cfbf9db679
+
+	measure 'New Customer Orders' = CALCULATE([Total Orders], fact_orders[customer_order_type] = "New Customer")
+		formatString: #,0
+		lineageTag: 17605519-6a0b-5486-a3a9-5015374afb01
+
+	measure 'Returning Customer Orders' = CALCULATE([Total Orders], fact_orders[customer_order_type] = "Returning Customer")
+		formatString: #,0
+		lineageTag: d196a21e-f669-5bc2-9c52-d111e71806c0
+
+	measure 'New Customer Revenue' = CALCULATE([Total Revenue], fact_orders[customer_order_type] = "New Customer")
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: 5587ef5c-f71b-5670-875e-86227a1d8e90
+
+	measure 'Returning Customer Revenue' = CALCULATE([Total Revenue], fact_orders[customer_order_type] = "Returning Customer")
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: da4fbff7-9084-5e86-aecd-8e987c44e1a6
+
+	measure 'Returning Revenue Share %' = DIVIDE([Returning Customer Revenue], [Total Revenue], 0)
+		formatString: 0.00%
+		lineageTag: 67fac518-b1f6-5eda-8c86-319b9c9a0ac3
+
+	measure 'Revenue Prior Month' = CALCULATE([Total Revenue], DATEADD(dim_date[date], -1, MONTH))
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: fa10ff3a-d868-5320-9ae7-b6a513d7540f
+
+	measure 'MoM Revenue Growth %' = DIVIDE([Total Revenue] - [Revenue Prior Month], [Revenue Prior Month], BLANK())
+		formatString: 0.00%
+		lineageTag: 5e44fd0d-33f8-59b4-a836-2b264af7fe87
+
+	measure 'Revenue Prior Year' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(dim_date[date]))
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: f1e6891b-a34d-5652-9f4a-4a0472c56a5f
+
+	measure 'YoY Revenue Growth %' = DIVIDE([Total Revenue] - [Revenue Prior Year], [Revenue Prior Year], BLANK())
+		formatString: 0.00%
+		lineageTag: b36112d9-9954-5326-81fb-4795809260e2
+
+	measure 'Return Revenue Lost' = SUM(fact_returns[return_amount])
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: 2072ebf6-e6ea-5e99-a914-93890f689d3e
+
+	measure 'Return Rate (Unit %)' = DIVIDE([Total Units Returned], [Total Units Ordered], 0)
+		formatString: 0.00%
+		lineageTag: ba705580-dd12-5598-baca-86bf1da5ef8f
+
+	measure 'Cancelled Orders' = CALCULATE(DISTINCTCOUNT(fact_orders[order_id]), fact_orders[order_status] = "Cancelled")
+		formatString: #,0
+		lineageTag: 73864309-4fd4-5dc7-8633-f6de968f5711
+
+	measure 'All Orders (Incl Cancelled)' = DISTINCTCOUNT(fact_orders[order_id])
+		formatString: #,0
+		lineageTag: d2f80e63-ece5-5350-999f-ae124ca4792c
+
+	measure 'Cancellation Rate %' = DIVIDE([Cancelled Orders], [All Orders (Incl Cancelled)], 0)
+		formatString: 0.00%
+		lineageTag: 3c7e3aeb-9c83-5811-b80e-1e074f5ac9bd
+
+	measure 'Cohort Retention %' = DIVIDE(SUM(fact_cohort_retention[active_customers]), SUM(fact_cohort_retention[cohort_size]), BLANK())
+		formatString: 0.00%
+		lineageTag: a303342b-005b-5f95-b5ea-0eaff8ff18bf
+
+	measure 'Avg Days Between Purchases' = AVERAGE(dim_customers[avg_days_between_orders])
+		formatString: 0.0
+		lineageTag: c61bdf0b-ab88-5bcc-adb9-b1e1d168ffde
+
+	measure 'At Risk Revenue' = CALCULATE([Total Revenue], dim_customers[rfm_segment] = "At Risk")
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: abd1e668-bead-5c6e-8c91-40a83e08ae25
+
+	measure 'Champions Revenue Share %' = DIVIDE(CALCULATE([Total Revenue], dim_customers[rfm_segment] = "Champions"), [Total Revenue], 0)
+		formatString: 0.00%
+		lineageTag: 774acee6-9e60-5c6c-a0b9-88c259c8fd6c
+
+	column Value
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		lineageTag: 4d845f77-1f43-5734-b36a-111aec41fb94
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { 0 }

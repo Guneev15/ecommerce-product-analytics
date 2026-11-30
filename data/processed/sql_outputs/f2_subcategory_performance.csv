@@ -1,0 +1,19 @@
+category,subcategory,sku_count,qualifying_orders,net_units_sold,net_revenue,revenue_share_pct,unit_return_rate_pct
+Electronics,Smartphones & Accessories,10,5553,9130,2796595.9,14.74,3.46
+Electronics,Computing & Peripherals,10,5548,9142,2548551.99,13.43,3.59
+Electronics,Audio & Headphones,10,5628,9081,2232851.19,11.77,4.18
+Home & Kitchen,Home Organization,10,8619,14629,1683324.39,8.87,3.39
+Home & Kitchen,Cookware & Dining,10,8725,14588,1547602.62,8.16,3.06
+Home & Kitchen,Small Appliances,10,8630,14287,1436669.12,7.57,3.51
+Sports & Outdoors,Fitness Gear,10,4756,7697,853464.95,4.5,4.02
+Apparel & Footwear,Women's Apparel,10,6573,10317,766611.1,4.04,8.88
+Apparel & Footwear,Athletic Footwear,10,6479,10037,734767.24,3.87,10.0
+Sports & Outdoors,Camping & Hiking,10,4732,7585,694709.58,3.66,3.93
+Sports & Outdoors,Cycling Accessories,10,4664,7507,663242.77,3.5,4.44
+Beauty & Personal Care,Fragrance & Grooming,10,8490,17095,639378.43,3.37,1.52
+Beauty & Personal Care,Skincare,10,8404,16986,620640.73,3.27,1.5
+Apparel & Footwear,Men's Apparel,10,6496,9985,613516.76,3.23,9.65
+Beauty & Personal Care,Haircare,10,8338,16854,490390.24,2.58,1.46
+Books & Media,Stationery & Planners,10,5178,10124,228728.76,1.21,1.36
+Books & Media,Fiction & Lifestyle,10,5188,10238,225942.02,1.19,1.4
+Books & Media,Business & Tech Books,10,5158,10131,197754.29,1.04,1.33

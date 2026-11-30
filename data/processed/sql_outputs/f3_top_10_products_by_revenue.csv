@@ -1,0 +1,11 @@
+revenue_rank,product_id,product_name,category,subcategory,brand,catalog_unit_price,qualifying_orders,units_sold,units_returned,net_revenue,unit_return_rate_pct
+1,PRD-1030,CoreLink Classic Monitor Stand,Electronics,Computing & Peripherals,CoreLink,547.67,582,928,25,470120.06,2.69
+2,PRD-1010,PulseGear Smart Wireless Dock,Electronics,Smartphones & Accessories,PulseGear,488.95,592,972,30,441497.42,3.09
+3,PRD-1013,EchoPure Everyday Bluetooth Speaker,Electronics,Audio & Headphones,EchoPure,474.52,608,966,51,411622.38,5.28
+4,PRD-1006,PulseGear Classic Fast Charger,Electronics,Smartphones & Accessories,PulseGear,452.48,582,940,27,394562.57,2.87
+5,PRD-1023,VoltEdge Classic USB-C Hub,Electronics,Computing & Peripherals,VoltEdge,388.69,578,975,46,345681.54,4.72
+6,PRD-1028,ByteCraft Heritage USB-C Hub,Electronics,Computing & Peripherals,ByteCraft,379.52,621,977,48,334983.33,4.91
+7,PRD-1003,NovaTech Smart Power Bank,Electronics,Smartphones & Accessories,NovaTech,360.16,606,991,36,326971.14,3.63
+8,PRD-1025,NovaTech Everyday Monitor Stand,Electronics,Computing & Peripherals,NovaTech,349.03,582,977,37,312678.89,3.79
+9,PRD-1005,AeroTech Essential Wireless Dock,Electronics,Smartphones & Accessories,AeroTech,387.31,531,829,28,294859.03,3.38
+10,PRD-1051,PureLiving Essential Storage Bin Set,Home & Kitchen,Home Organization,PureLiving,216.34,866,1455,33,291680.69,2.27

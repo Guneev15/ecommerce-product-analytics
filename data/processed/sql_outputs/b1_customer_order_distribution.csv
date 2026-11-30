@@ -1,0 +1,6 @@
+order_frequency_bucket,customer_count,pct_of_customers,total_net_revenue,pct_of_revenue,avg_clv
+1 Order (One-Time),7150,39.21,2824574.84,14.89,395.05
+2 Orders,2072,11.36,1138514.43,6.0,549.48
+3-4 Orders,4811,26.38,5154550.14,27.17,1071.41
+5-9 Orders,3050,16.72,5991812.31,31.58,1964.53
+10+ Orders,1154,6.33,3865290.36,20.37,3349.47

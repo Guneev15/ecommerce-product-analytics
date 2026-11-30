@@ -1,0 +1,26 @@
+customer_id,customer_name,customer_segment,location,last_purchase_date,recency_days,frequency,monetary,r_score,f_score,m_score
+CUST-117892,Elijah Torres,Corporate,"New York, NY",2024-12-29,367,6,12388.0,1,5,5
+CUST-104855,Mei Taylor,Corporate,"Atlanta, GA",2025-04-16,259,6,11885.15,2,5,5
+CUST-111970,Nadia Brown,Corporate,"San Francisco, CA",2025-04-12,263,5,11067.22,2,5,5
+CUST-102005,Daniel Thompson,Corporate,"Chicago, IL",2024-12-17,379,5,10402.91,1,5,5
+CUST-113217,Aiden Robinson,Corporate,"Denver, CO",2024-12-10,386,4,10265.47,1,4,5
+CUST-118430,Harper Gonzalez,Corporate,"Denver, CO",2025-04-06,269,6,10023.36,2,5,5
+CUST-112386,Grace White,Corporate,"Miami, FL",2025-01-26,339,8,9737.53,1,5,5
+CUST-102006,Carlos Wilson,Corporate,"Denver, CO",2025-05-21,224,9,9255.97,2,5,5
+CUST-108171,Omar Thomas,Corporate,"Phoenix, AZ",2025-04-05,270,4,9135.2,2,4,5
+CUST-116785,Oliver Harris,Corporate,"Houston, TX",2024-12-21,375,5,8821.25,1,5,5
+CUST-113523,Arjun Martinez,Corporate,"Chicago, IL",2025-05-28,217,6,8682.88,2,5,5
+CUST-112435,Charlotte King,Corporate,"Chicago, IL",2024-12-05,391,6,8592.36,1,5,5
+CUST-103204,Noah Hernandez,Corporate,"Miami, FL",2025-01-31,334,6,8584.92,1,5,5
+CUST-114728,Benjamin Perez,Corporate,"Houston, TX",2025-03-02,304,5,8508.32,2,5,5
+CUST-104777,Abigail Johnson,Corporate,"Phoenix, AZ",2025-03-31,275,6,8373.14,2,5,5
+CUST-101488,Sebastian Thomas,Corporate,"Chicago, IL",2025-05-17,228,4,8051.26,2,4,5
+CUST-116100,Carlos Hernandez,Corporate,"Miami, FL",2025-05-06,239,9,7936.69,2,5,5
+CUST-110295,Benjamin Harris,Corporate,"Los Angeles, CA",2025-01-29,336,5,7917.44,1,5,5
+CUST-113244,Emma Kim,Corporate,"Phoenix, AZ",2025-06-06,208,6,7881.1,2,5,5
+CUST-110994,Arjun Lewis,Corporate,"Phoenix, AZ",2025-02-24,310,6,7871.0,2,5,5
+CUST-110711,Amelia Lewis,Corporate,"Miami, FL",2024-11-24,402,6,7840.33,1,5,5
+CUST-117340,Zoe Clark,Corporate,"Los Angeles, CA",2025-02-11,323,9,7822.78,1,5,5
+CUST-107679,Carlos Kim,Corporate,"Chicago, IL",2025-06-07,207,6,7749.85,2,5,5
+CUST-111720,Elijah Taylor,Corporate,"Boston, MA",2025-01-14,351,9,7746.07,1,5,5
+CUST-106702,Mateo Miller,Corporate,"Chicago, IL",2025-05-19,226,5,7703.77,2,5,5

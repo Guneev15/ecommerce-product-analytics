@@ -1,0 +1,26 @@
+customer_id,customer_name,customer_segment,location,total_orders,historical_clv,customer_aov,last_purchase_date,recency_days
+CUST-112592,David Lee,Corporate,"Los Angeles, CA",2,8807.93,4403.97,2025-09-25,97
+CUST-111181,Benjamin Brown,Corporate,"New York, NY",1,6644.76,6644.76,2025-02-14,320
+CUST-100362,Elijah Rodriguez,Corporate,"San Francisco, CA",1,6419.37,6419.37,2025-12-09,22
+CUST-113070,Priya Williams,Corporate,"San Francisco, CA",1,5976.92,5976.92,2025-08-13,140
+CUST-118063,Sophia White,Corporate,"Austin, TX",2,5938.75,2969.38,2025-11-28,33
+CUST-109932,Priya Lopez,Corporate,"Chicago, IL",1,5920.2,5920.2,2024-08-25,493
+CUST-111802,Arjun Sharma,Corporate,"Los Angeles, CA",1,5085.35,5085.35,2024-12-16,380
+CUST-118045,Zoe White,Corporate,"Miami, FL",2,5040.39,2520.19,2025-06-14,200
+CUST-106604,Lucas Hernandez,Corporate,"Denver, CO",1,5013.75,5013.75,2025-12-03,28
+CUST-105635,Priya Brown,Corporate,"Miami, FL",1,5003.27,5003.27,2025-07-01,183
+CUST-117842,Emma Patel,Corporate,"Houston, TX",2,4736.12,2368.06,2024-09-06,481
+CUST-114325,Amelia Gonzalez,Corporate,"Los Angeles, CA",1,4711.63,4711.63,2025-12-22,9
+CUST-101707,Carlos Thomas,Corporate,"Phoenix, AZ",1,4671.06,4671.06,2025-12-26,5
+CUST-104868,Daniel Nguyen,Corporate,"New York, NY",2,4608.21,2304.11,2025-11-02,59
+CUST-107343,David Thompson,Corporate,"Boston, MA",1,4595.64,4595.64,2025-12-22,9
+CUST-118177,Kenji Davis,Corporate,"Seattle, WA",1,4471.08,4471.08,2025-04-18,257
+CUST-114922,Ethan Hernandez,Corporate,"Houston, TX",2,4461.72,2230.86,2025-02-08,326
+CUST-115521,Henry Martin,Corporate,"Houston, TX",1,4455.36,4455.36,2025-07-13,171
+CUST-118385,Ava Anderson,Corporate,"Phoenix, AZ",1,4381.36,4381.36,2025-12-13,18
+CUST-105951,Emily Ramirez,Corporate,"Denver, CO",1,4324.2,4324.2,2024-10-22,435
+CUST-111462,Oliver King,Corporate,"Miami, FL",1,4131.8,4131.8,2024-02-07,693
+CUST-106968,Sophia Sanchez,Corporate,"Los Angeles, CA",1,4129.0,4129.0,2025-10-12,80
+CUST-115517,Omar Jackson,Corporate,"Atlanta, GA",2,4066.14,2033.07,2025-09-25,97
+CUST-109126,Ryan Johnson,Corporate,"Los Angeles, CA",1,3951.68,3951.68,2025-07-17,167
+CUST-117010,Priya Wright,Corporate,"New York, NY",2,3939.55,1969.78,2025-09-12,110

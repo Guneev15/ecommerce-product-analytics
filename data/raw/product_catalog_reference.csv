@@ -1,0 +1,181 @@
+product_id,product_name,category,subcategory,brand,catalog_unit_price
+PRD-1001,AeroTech Everyday Fast Charger,Electronics,Smartphones & Accessories,AeroTech,227.02
+PRD-1002,PulseGear Prime MagSafe Case,Electronics,Smartphones & Accessories,PulseGear,272.85
+PRD-1003,NovaTech Smart Power Bank,Electronics,Smartphones & Accessories,NovaTech,360.16
+PRD-1004,VoltEdge Heritage Screen Shield,Electronics,Smartphones & Accessories,VoltEdge,279.28
+PRD-1005,AeroTech Essential Wireless Dock,Electronics,Smartphones & Accessories,AeroTech,387.31
+PRD-1006,PulseGear Classic Fast Charger,Electronics,Smartphones & Accessories,PulseGear,452.48
+PRD-1007,NovaTech Compact MagSafe Case,Electronics,Smartphones & Accessories,NovaTech,283.14
+PRD-1008,VoltEdge Everyday Power Bank,Electronics,Smartphones & Accessories,VoltEdge,145.27
+PRD-1009,AeroTech Prime Screen Shield,Electronics,Smartphones & Accessories,AeroTech,330.12
+PRD-1010,PulseGear Smart Wireless Dock,Electronics,Smartphones & Accessories,PulseGear,488.95
+PRD-1011,SoundWave Classic ANC Headphones,Electronics,Audio & Headphones,SoundWave,158.68
+PRD-1012,AeroTech Compact Studio Earbuds,Electronics,Audio & Headphones,AeroTech,298.88
+PRD-1013,EchoPure Everyday Bluetooth Speaker,Electronics,Audio & Headphones,EchoPure,474.52
+PRD-1014,PulseGear Prime Soundbar,Electronics,Audio & Headphones,PulseGear,215.14
+PRD-1015,SoundWave Smart DAC Amp,Electronics,Audio & Headphones,SoundWave,323.89
+PRD-1016,AeroTech Heritage ANC Headphones,Electronics,Audio & Headphones,AeroTech,213.64
+PRD-1017,EchoPure Essential Studio Earbuds,Electronics,Audio & Headphones,EchoPure,148.59
+PRD-1018,PulseGear Classic Bluetooth Speaker,Electronics,Audio & Headphones,PulseGear,154.41
+PRD-1019,SoundWave Compact Soundbar,Electronics,Audio & Headphones,SoundWave,319.3
+PRD-1020,AeroTech Everyday DAC Amp,Electronics,Audio & Headphones,AeroTech,290.36
+PRD-1021,NovaTech Heritage Mechanical Keyboard,Electronics,Computing & Peripherals,NovaTech,340.67
+PRD-1022,CoreLink Essential Ergonomic Mouse,Electronics,Computing & Peripherals,CoreLink,157.77
+PRD-1023,VoltEdge Classic USB-C Hub,Electronics,Computing & Peripherals,VoltEdge,388.69
+PRD-1024,ByteCraft Compact Webcam 4K,Electronics,Computing & Peripherals,ByteCraft,124.42
+PRD-1025,NovaTech Everyday Monitor Stand,Electronics,Computing & Peripherals,NovaTech,349.03
+PRD-1026,CoreLink Prime Mechanical Keyboard,Electronics,Computing & Peripherals,CoreLink,305.91
+PRD-1027,VoltEdge Smart Ergonomic Mouse,Electronics,Computing & Peripherals,VoltEdge,95.41
+PRD-1028,ByteCraft Heritage USB-C Hub,Electronics,Computing & Peripherals,ByteCraft,379.52
+PRD-1029,NovaTech Essential Webcam 4K,Electronics,Computing & Peripherals,NovaTech,241.89
+PRD-1030,CoreLink Classic Monitor Stand,Electronics,Computing & Peripherals,CoreLink,547.67
+PRD-1031,ChefCraft Prime Espresso Maker,Home & Kitchen,Small Appliances,ChefCraft,91.63
+PRD-1032,HearthHome Smart Air Fryer,Home & Kitchen,Small Appliances,HearthHome,202.22
+PRD-1033,BrewMaster Heritage Cold Press Juicer,Home & Kitchen,Small Appliances,BrewMaster,70.85
+PRD-1034,PureLiving Essential Electric Kettle,Home & Kitchen,Small Appliances,PureLiving,38.38
+PRD-1035,ChefCraft Classic Hand Blender,Home & Kitchen,Small Appliances,ChefCraft,180.26
+PRD-1036,HearthHome Compact Espresso Maker,Home & Kitchen,Small Appliances,HearthHome,31.27
+PRD-1037,BrewMaster Everyday Air Fryer,Home & Kitchen,Small Appliances,BrewMaster,54.46
+PRD-1038,PureLiving Prime Cold Press Juicer,Home & Kitchen,Small Appliances,PureLiving,182.24
+PRD-1039,ChefCraft Smart Electric Kettle,Home & Kitchen,Small Appliances,ChefCraft,100.79
+PRD-1040,HearthHome Heritage Hand Blender,Home & Kitchen,Small Appliances,HearthHome,120.67
+PRD-1041,ChefCraft Compact Cast Iron Skillet,Home & Kitchen,Cookware & Dining,ChefCraft,169.89
+PRD-1042,CopperOak Everyday Knife Block Set,Home & Kitchen,Cookware & Dining,CopperOak,160.75
+PRD-1043,HearthHome Prime Ceramic Bowl Set,Home & Kitchen,Cookware & Dining,HearthHome,89.48
+PRD-1044,TableGrace Smart Dutch Oven,Home & Kitchen,Cookware & Dining,TableGrace,32.79
+PRD-1045,ChefCraft Heritage Glass Carafe,Home & Kitchen,Cookware & Dining,ChefCraft,67.12
+PRD-1046,CopperOak Essential Cast Iron Skillet,Home & Kitchen,Cookware & Dining,CopperOak,74.93
+PRD-1047,HearthHome Classic Knife Block Set,Home & Kitchen,Cookware & Dining,HearthHome,183.12
+PRD-1048,TableGrace Compact Ceramic Bowl Set,Home & Kitchen,Cookware & Dining,TableGrace,200.79
+PRD-1049,ChefCraft Everyday Dutch Oven,Home & Kitchen,Cookware & Dining,ChefCraft,44.95
+PRD-1050,CopperOak Prime Glass Carafe,Home & Kitchen,Cookware & Dining,CopperOak,96.29
+PRD-1051,PureLiving Essential Storage Bin Set,Home & Kitchen,Home Organization,PureLiving,216.34
+PRD-1052,NeatSpace Classic Bamboo Drawer Tray,Home & Kitchen,Home Organization,NeatSpace,94.62
+PRD-1053,ModuHome Compact Vacuum Seal Bags,Home & Kitchen,Home Organization,ModuHome,152.21
+PRD-1054,CopperOak Everyday Closet Rack,Home & Kitchen,Home Organization,CopperOak,147.08
+PRD-1055,PureLiving Prime Spice Carousel,Home & Kitchen,Home Organization,PureLiving,142.02
+PRD-1056,NeatSpace Smart Storage Bin Set,Home & Kitchen,Home Organization,NeatSpace,90.8
+PRD-1057,ModuHome Heritage Bamboo Drawer Tray,Home & Kitchen,Home Organization,ModuHome,54.67
+PRD-1058,CopperOak Essential Vacuum Seal Bags,Home & Kitchen,Home Organization,CopperOak,122.8
+PRD-1059,PureLiving Classic Closet Rack,Home & Kitchen,Home Organization,PureLiving,156.87
+PRD-1060,NeatSpace Compact Spice Carousel,Home & Kitchen,Home Organization,NeatSpace,33.15
+PRD-1061,UrbanThread Smart Oxford Shirt,Apparel & Footwear,Men's Apparel,UrbanThread,134.03
+PRD-1062,NorthPeak Heritage Chino Pants,Apparel & Footwear,Men's Apparel,NorthPeak,24.5
+PRD-1063,VeloStyle Essential Merino Sweater,Apparel & Footwear,Men's Apparel,VeloStyle,26.98
+PRD-1064,CottonCraft Classic Quilted Vest,Apparel & Footwear,Men's Apparel,CottonCraft,39.18
+PRD-1065,UrbanThread Compact Performance Tee,Apparel & Footwear,Men's Apparel,UrbanThread,55.0
+PRD-1066,NorthPeak Everyday Oxford Shirt,Apparel & Footwear,Men's Apparel,NorthPeak,69.88
+PRD-1067,VeloStyle Prime Chino Pants,Apparel & Footwear,Men's Apparel,VeloStyle,66.18
+PRD-1068,CottonCraft Smart Merino Sweater,Apparel & Footwear,Men's Apparel,CottonCraft,72.0
+PRD-1069,UrbanThread Heritage Quilted Vest,Apparel & Footwear,Men's Apparel,UrbanThread,50.97
+PRD-1070,NorthPeak Essential Performance Tee,Apparel & Footwear,Men's Apparel,NorthPeak,123.18
+PRD-1071,Loom & Aura Everyday Linen Blazer,Apparel & Footwear,Women's Apparel,Loom & Aura,55.97
+PRD-1072,UrbanThread Prime Wrap Midi Dress,Apparel & Footwear,Women's Apparel,UrbanThread,64.58
+PRD-1073,VeloStyle Smart High-Rise Trousers,Apparel & Footwear,Women's Apparel,VeloStyle,38.07
+PRD-1074,SilkHarbor Heritage Cashmere Cardigan,Apparel & Footwear,Women's Apparel,SilkHarbor,65.58
+PRD-1075,Loom & Aura Essential Active Leggings,Apparel & Footwear,Women's Apparel,Loom & Aura,110.25
+PRD-1076,UrbanThread Classic Linen Blazer,Apparel & Footwear,Women's Apparel,UrbanThread,122.48
+PRD-1077,VeloStyle Compact Wrap Midi Dress,Apparel & Footwear,Women's Apparel,VeloStyle,93.34
+PRD-1078,SilkHarbor Everyday High-Rise Trousers,Apparel & Footwear,Women's Apparel,SilkHarbor,74.08
+PRD-1079,Loom & Aura Prime Cashmere Cardigan,Apparel & Footwear,Women's Apparel,Loom & Aura,63.09
+PRD-1080,UrbanThread Smart Active Leggings,Apparel & Footwear,Women's Apparel,UrbanThread,94.34
+PRD-1081,StridePro Classic Road Runner Shoe,Apparel & Footwear,Athletic Footwear,StridePro,54.44
+PRD-1082,NorthPeak Compact Trail Grip Sneaker,Apparel & Footwear,Athletic Footwear,NorthPeak,88.04
+PRD-1083,VeloStyle Everyday Court Trainer,Apparel & Footwear,Athletic Footwear,VeloStyle,74.21
+PRD-1084,PeakRun Prime Slip-On Walker,Apparel & Footwear,Athletic Footwear,PeakRun,78.14
+PRD-1085,StridePro Smart Recovery Slide,Apparel & Footwear,Athletic Footwear,StridePro,110.44
+PRD-1086,NorthPeak Heritage Road Runner Shoe,Apparel & Footwear,Athletic Footwear,NorthPeak,35.77
+PRD-1087,VeloStyle Essential Trail Grip Sneaker,Apparel & Footwear,Athletic Footwear,VeloStyle,78.81
+PRD-1088,PeakRun Classic Court Trainer,Apparel & Footwear,Athletic Footwear,PeakRun,68.58
+PRD-1089,StridePro Compact Slip-On Walker,Apparel & Footwear,Athletic Footwear,StridePro,88.44
+PRD-1090,NorthPeak Everyday Recovery Slide,Apparel & Footwear,Athletic Footwear,NorthPeak,85.37
+PRD-1091,GlowBotanics Heritage Hyaluronic Serum,Beauty & Personal Care,Skincare,GlowBotanics,39.65
+PRD-1092,DermaPure Essential Barrier Moisturizer,Beauty & Personal Care,Skincare,DermaPure,51.0
+PRD-1093,VelvetLeaf Classic Vitamin C Drops,Beauty & Personal Care,Skincare,VelvetLeaf,58.72
+PRD-1094,AuraLab Compact Gentle Cleanser,Beauty & Personal Care,Skincare,AuraLab,34.01
+PRD-1095,GlowBotanics Everyday SPF 50 Fluid,Beauty & Personal Care,Skincare,GlowBotanics,28.47
+PRD-1096,DermaPure Prime Hyaluronic Serum,Beauty & Personal Care,Skincare,DermaPure,17.21
+PRD-1097,VelvetLeaf Smart Barrier Moisturizer,Beauty & Personal Care,Skincare,VelvetLeaf,61.45
+PRD-1098,AuraLab Heritage Vitamin C Drops,Beauty & Personal Care,Skincare,AuraLab,23.17
+PRD-1099,GlowBotanics Essential Gentle Cleanser,Beauty & Personal Care,Skincare,GlowBotanics,32.01
+PRD-1100,DermaPure Classic SPF 50 Fluid,Beauty & Personal Care,Skincare,DermaPure,34.72
+PRD-1101,SilkRoot Prime Repair Mask,Beauty & Personal Care,Haircare,SilkRoot,25.61
+PRD-1102,GlowBotanics Smart Volumizing Shampoo,Beauty & Personal Care,Haircare,GlowBotanics,32.43
+PRD-1103,PureStrand Heritage Argan Hair Oil,Beauty & Personal Care,Haircare,PureStrand,58.22
+PRD-1104,VelvetLeaf Essential Leave-In Mist,Beauty & Personal Care,Haircare,VelvetLeaf,15.08
+PRD-1105,SilkRoot Classic Scalp Scrub,Beauty & Personal Care,Haircare,SilkRoot,28.07
+PRD-1106,GlowBotanics Compact Repair Mask,Beauty & Personal Care,Haircare,GlowBotanics,26.67
+PRD-1107,PureStrand Everyday Volumizing Shampoo,Beauty & Personal Care,Haircare,PureStrand,42.01
+PRD-1108,VelvetLeaf Prime Argan Hair Oil,Beauty & Personal Care,Haircare,VelvetLeaf,21.37
+PRD-1109,SilkRoot Smart Leave-In Mist,Beauty & Personal Care,Haircare,SilkRoot,25.56
+PRD-1110,GlowBotanics Heritage Scalp Scrub,Beauty & Personal Care,Haircare,GlowBotanics,27.2
+PRD-1111,AuraLab Compact Eau de Parfum,Beauty & Personal Care,Fragrance & Grooming,AuraLab,34.11
+PRD-1112,CedarStone Everyday Beard Balm Kit,Beauty & Personal Care,Fragrance & Grooming,CedarStone,30.05
+PRD-1113,DermaPure Prime Botanical Body Wash,Beauty & Personal Care,Fragrance & Grooming,DermaPure,24.66
+PRD-1114,NoirEssence Smart Travel Atomizer,Beauty & Personal Care,Fragrance & Grooming,NoirEssence,48.86
+PRD-1115,AuraLab Heritage Shave Cream,Beauty & Personal Care,Fragrance & Grooming,AuraLab,54.35
+PRD-1116,CedarStone Essential Eau de Parfum,Beauty & Personal Care,Fragrance & Grooming,CedarStone,44.12
+PRD-1117,DermaPure Classic Beard Balm Kit,Beauty & Personal Care,Fragrance & Grooming,DermaPure,56.68
+PRD-1118,NoirEssence Compact Botanical Body Wash,Beauty & Personal Care,Fragrance & Grooming,NoirEssence,24.01
+PRD-1119,AuraLab Everyday Travel Atomizer,Beauty & Personal Care,Fragrance & Grooming,AuraLab,44.29
+PRD-1120,CedarStone Prime Shave Cream,Beauty & Personal Care,Fragrance & Grooming,CedarStone,27.45
+PRD-1121,IronFlex Essential Adjustable Dumbbells,Sports & Outdoors,Fitness Gear,IronFlex,132.45
+PRD-1122,StridePro Classic Yoga Mat Pro,Sports & Outdoors,Fitness Gear,StridePro,97.06
+PRD-1123,PeakRun Compact Resistance Band Kit,Sports & Outdoors,Fitness Gear,PeakRun,115.29
+PRD-1124,CoreForm Everyday Foam Roller,Sports & Outdoors,Fitness Gear,CoreForm,46.32
+PRD-1125,IronFlex Prime Kettlebell,Sports & Outdoors,Fitness Gear,IronFlex,143.16
+PRD-1126,StridePro Smart Adjustable Dumbbells,Sports & Outdoors,Fitness Gear,StridePro,151.44
+PRD-1127,PeakRun Heritage Yoga Mat Pro,Sports & Outdoors,Fitness Gear,PeakRun,166.74
+PRD-1128,CoreForm Essential Resistance Band Kit,Sports & Outdoors,Fitness Gear,CoreForm,186.01
+PRD-1129,IronFlex Classic Foam Roller,Sports & Outdoors,Fitness Gear,IronFlex,33.71
+PRD-1130,StridePro Compact Kettlebell,Sports & Outdoors,Fitness Gear,StridePro,101.99
+PRD-1131,TrailForge Smart 2-Person Tent,Sports & Outdoors,Camping & Hiking,TrailForge,161.49
+PRD-1132,NorthPeak Heritage Insulated Flask,Sports & Outdoors,Camping & Hiking,NorthPeak,101.21
+PRD-1133,SummitGear Essential Trekking Poles,Sports & Outdoors,Camping & Hiking,SummitGear,137.53
+PRD-1134,TerraCamp Classic Sleeping Pad,Sports & Outdoors,Camping & Hiking,TerraCamp,88.71
+PRD-1135,TrailForge Compact Headlamp 600lm,Sports & Outdoors,Camping & Hiking,TrailForge,40.58
+PRD-1136,NorthPeak Everyday 2-Person Tent,Sports & Outdoors,Camping & Hiking,NorthPeak,28.61
+PRD-1137,SummitGear Prime Insulated Flask,Sports & Outdoors,Camping & Hiking,SummitGear,109.39
+PRD-1138,TerraCamp Smart Trekking Poles,Sports & Outdoors,Camping & Hiking,TerraCamp,79.53
+PRD-1139,TrailForge Heritage Sleeping Pad,Sports & Outdoors,Camping & Hiking,TrailForge,97.39
+PRD-1140,NorthPeak Essential Headlamp 600lm,Sports & Outdoors,Camping & Hiking,NorthPeak,112.82
+PRD-1141,VeloTrack Everyday MIPS Helmet,Sports & Outdoors,Cycling Accessories,VeloTrack,51.6
+PRD-1142,TrailForge Prime LED Bike Light Set,Sports & Outdoors,Cycling Accessories,TrailForge,86.12
+PRD-1143,IronFlex Smart U-Lock Heavy,Sports & Outdoors,Cycling Accessories,IronFlex,132.18
+PRD-1144,ApexRide Heritage Hydration Pack,Sports & Outdoors,Cycling Accessories,ApexRide,168.42
+PRD-1145,VeloTrack Essential Floor Pump,Sports & Outdoors,Cycling Accessories,VeloTrack,95.66
+PRD-1146,TrailForge Classic MIPS Helmet,Sports & Outdoors,Cycling Accessories,TrailForge,150.28
+PRD-1147,IronFlex Compact LED Bike Light Set,Sports & Outdoors,Cycling Accessories,IronFlex,61.98
+PRD-1148,ApexRide Everyday U-Lock Heavy,Sports & Outdoors,Cycling Accessories,ApexRide,42.05
+PRD-1149,VeloTrack Prime Hydration Pack,Sports & Outdoors,Cycling Accessories,VeloTrack,29.04
+PRD-1150,TrailForge Smart Floor Pump,Sports & Outdoors,Cycling Accessories,TrailForge,118.32
+PRD-1151,PressCraft Classic SQL Mastery Guide,Books & Media,Business & Tech Books,PressCraft,18.95
+PRD-1152,InsightPub Compact Data Systems Design,Books & Media,Business & Tech Books,InsightPub,21.14
+PRD-1153,CodeBridge Everyday Product Analytics Playbook,Books & Media,Business & Tech Books,CodeBridge,16.9
+PRD-1154,VertexPress Prime Python Patterns,Books & Media,Business & Tech Books,VertexPress,15.93
+PRD-1155,PressCraft Smart Decision Science,Books & Media,Business & Tech Books,PressCraft,16.89
+PRD-1156,InsightPub Heritage SQL Mastery Guide,Books & Media,Business & Tech Books,InsightPub,31.17
+PRD-1157,CodeBridge Essential Data Systems Design,Books & Media,Business & Tech Books,CodeBridge,19.32
+PRD-1158,VertexPress Classic Product Analytics Playbook,Books & Media,Business & Tech Books,VertexPress,28.49
+PRD-1159,PressCraft Compact Python Patterns,Books & Media,Business & Tech Books,PressCraft,14.16
+PRD-1160,InsightPub Everyday Decision Science,Books & Media,Business & Tech Books,InsightPub,21.9
+PRD-1161,HarborBooks Heritage Modern Essays,Books & Media,Fiction & Lifestyle,HarborBooks,19.7
+PRD-1162,PressCraft Essential Nordic Cooking,Books & Media,Fiction & Lifestyle,PressCraft,12.95
+PRD-1163,PageTurner Classic Coastal Mystery,Books & Media,Fiction & Lifestyle,PageTurner,18.78
+PRD-1164,MapleHouse Compact Minimalist Living,Books & Media,Fiction & Lifestyle,MapleHouse,15.32
+PRD-1165,HarborBooks Everyday World Atlas,Books & Media,Fiction & Lifestyle,HarborBooks,26.31
+PRD-1166,PressCraft Prime Modern Essays,Books & Media,Fiction & Lifestyle,PressCraft,31.95
+PRD-1167,PageTurner Smart Nordic Cooking,Books & Media,Fiction & Lifestyle,PageTurner,39.39
+PRD-1168,MapleHouse Heritage Coastal Mystery,Books & Media,Fiction & Lifestyle,MapleHouse,17.78
+PRD-1169,HarborBooks Essential Minimalist Living,Books & Media,Fiction & Lifestyle,HarborBooks,15.09
+PRD-1170,PressCraft Classic World Atlas,Books & Media,Fiction & Lifestyle,PressCraft,32.17
+PRD-1171,InkCraft Prime Dotted Journal,Books & Media,Stationery & Planners,InkCraft,19.45
+PRD-1172,PaperNote Smart Fountain Pen Set,Books & Media,Stationery & Planners,PaperNote,22.08
+PRD-1173,DeskStudio Heritage Weekly Desk Planner,Books & Media,Stationery & Planners,DeskStudio,33.07
+PRD-1174,PageTurner Essential Archival Sticky Tabs,Books & Media,Stationery & Planners,PageTurner,30.72
+PRD-1175,InkCraft Classic Leather Folio,Books & Media,Stationery & Planners,InkCraft,21.18
+PRD-1176,PaperNote Compact Dotted Journal,Books & Media,Stationery & Planners,PaperNote,32.73
+PRD-1177,DeskStudio Everyday Fountain Pen Set,Books & Media,Stationery & Planners,DeskStudio,15.13
+PRD-1178,PageTurner Prime Weekly Desk Planner,Books & Media,Stationery & Planners,PageTurner,14.83
+PRD-1179,InkCraft Smart Archival Sticky Tabs,Books & Media,Stationery & Planners,InkCraft,18.18
+PRD-1180,PaperNote Heritage Leather Folio,Books & Media,Stationery & Planners,PaperNote,29.03
