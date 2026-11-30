@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCart Retail | E-Commerce Analytics Dashboard</title>
+  <style>
+    :root {
+      --navy: #14213D;
+      --blue: #2878B5;
+      --teal: #16A6A1;
+      --coral: #E07A5F;
+      --amber: #D97706;
+      --bg: #F5F7FA;
+      --card: #FFFFFF;
+      --border: #DCE3EC;
+      --text: #1E293B;
+      --muted: #64748B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 16px 24px;
+      border-bottom: 3px solid var(--teal);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+    }
+    h1 { margin: 2px 0 4px; font-size: 20px; font-weight: 700; }
+    .subtitle { margin: 0; font-size: 12px; color: #CBD5E1; }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-link {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .pill-link:hover { background: rgba(255,255,255,0.2); }
+    select {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .container { max-width: 1320px; margin: 0 auto; padding: 18px 24px 36px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--navy); border-color: var(--blue); }
+    .tab-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-card.blue { border-left-color: var(--blue); }
+    .kpi-card.coral { border-left-color: var(--coral); }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+    .kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); margin: 4px 0 2px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .grid-3-wide { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 960px) { .grid-3-wide { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--navy); margin: 0; }
+    .card-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .legend { display: flex; gap: 12px; font-size: 12px; color: var(--muted); align-items: center; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; gap: 8px; }
+    .bar-name { font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--navy); font-weight: 600; white-space: nowrap; }
+    .track { width: 100%; height: 9px; background: #E9EEF5; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; background: var(--blue); }
+    .fill.teal { background: var(--teal); }
+    .fill.navy { background: var(--navy); }
+    .fill.coral { background: var(--coral); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { text-align: left; color: var(--muted); font-weight: 700; padding: 8px 8px; border-bottom: 2px solid var(--border); }
+    td { padding: 8px 8px; border-bottom: 1px solid #EEF2F6; }
+    .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .center { text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-p0 { background: #FEE2E2; color: #B91C1C; }
+    .b-p1 { background: #FEF3C7; color: #B45309; }
+    .b-p2 { background: #CCFBF1; color: #0F766E; }
+    .hover-readout { font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--navy); min-height: 18px; margin-top: 8px; }
+    .scroll-x { overflow-x: auto; }
+    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="eyebrow">NovaCart Retail &bull; Reconciled SQL + Python + Power BI Analytics</div>
+        <h1>E-Commerce Customer Behaviour, Retention &amp; Revenue Intelligence</h1>
+        <p class="subtitle">127,565 cleaned line items &bull; 60,718 completed orders &bull; 18,237 active customers &bull; 2024-01-01 to 2025-12-31</p>
+      </div>
+      <div class="controls">
+        <select id="periodFilter" aria-label="Period Filter">
+          <option value="ALL">2024–2025 (24 Months)</option>
+          <option value="2024">FY 2024</option>
+          <option value="2025">FY 2025</option>
+        </select>
+        <a class="pill-link" href="https://github.com/Guneev15/ecommerce-product-analytics" target="_blank" rel="noopener">GitHub Repo &nearr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" id="tabNav">
+      <button class="tab-btn active" data-tab="exec">1. Executive Overview</button>
+      <button class="tab-btn" data-tab="cust">2. Customer &amp; CLV</button>
+      <button class="tab-btn" data-tab="cohort">3. Retention &amp; Cohorts</button>
+      <button class="tab-btn" data-tab="prod">4. Product &amp; Returns</button>
+      <button class="tab-btn" data-tab="rfm">5. RFM &amp; Strategy</button>
+    </nav>
+
+    <!-- PAGE 1: EXECUTIVE OVERVIEW -->
+    <section id="tab-exec" class="panel active">
+      <div class="kpi-grid" id="execKpis"></div>
+      <div class="grid-3-wide">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Monthly Net Revenue: New vs. Returning Customers</h2>
+              <p class="card-sub">Hover over any month bar to inspect revenue split, orders, and AOV</p>
+            </div>
+            <div class="legend">
+              <span><span class="dot" style="background:#16A6A1"></span>Returning</span>
+              <span><span class="dot" style="background:#14213D"></span>New</span>
+            </div>
+          </div>
+          <div id="monthlyChartWrap" class="scroll-x"></div>
+          <div id="monthHover" class="hover-readout">Hover a bar to inspect monthly metrics...</div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Net Revenue by Category</h2>
+              <p class="card-sub" id="catPeriodSub">24-month net qualifying revenue &amp; share</p>
+            </div>
+          </div>
+          <div id="catBars"></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Top 10 Products by Net Revenue</h2>
+              <p class="card-sub">Electronics drives 9 of the top 10 revenue-generating SKUs</p>
+            </div>
+          </div>
+          <div id="topRevProducts"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Revenue by Day of Week &amp; Seasonality</h2>
+              <p class="card-sub">Fri–Sun capture 43.92% of weekly revenue; Dec peaks at 1.365x</p>
+            </div>
+          </div>
+          <div id="dowBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: CUSTOMER & CLV -->
+    <section id="tab-cust" class="panel">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Active Customers</div><div class="kpi-val">18,237</div><div class="kpi-sub">With &ge; 1 completed order</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Mean / Median CLV</div><div class="kpi-val">$1,040 / $615</div><div class="kpi-sub">Max: $14,426.61</div></div>
+        <div class="kpi-card"><div class="kpi-label">Top 10% CLV Share</div><div class="kpi-val">38.42%</div><div class="kpi-sub">$7.29M (avg $3,998.46)</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Repeat Purchase Rate</div><div class="kpi-val">60.79%</div><div class="kpi-sub">85.11% of total revenue</div></div>
+        <div class="kpi-card"><div class="kpi-label">Avg Orders / Customer</div><div class="kpi-val">3.33</div><div class="kpi-sub">Avg gap: 116.1 days</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Account Segment Economics</h2>
+              <p class="card-sub">Corporate accounts deliver 3.2x Consumer CLV ($2,541.68 vs $793.58)</p>
+            </div>
+          </div>
+          <div class="scroll-x">
+            <table>
+              <thead><tr><th>Segment</th><th class="num">Customers</th><th class="num">Net Revenue</th><th class="num">Rev Share</th><th class="num">Avg CLV</th><th class="num">AOV</th><th class="num">Repeat %</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Consumer</strong></td><td class="num">11,292 (61.9%)</td><td class="num">$8,961,150</td><td class="num">47.23%</td><td class="num">$793.58</td><td class="num">$259.61</td><td class="num">59.75%</td></tr>
+                <tr><td><strong>Corporate</strong></td><td class="num">2,542 (13.9%)</td><td class="num"><strong>$6,460,939</strong></td><td class="num"><strong>34.05%</strong></td><td class="num"><strong>$2,541.68</strong></td><td class="num"><strong>$819.87</strong></td><td class="num"><strong>66.13%</strong></td></tr>
+                <tr><td><strong>Home Office</strong></td><td class="num">4,403 (24.1%)</td><td class="num">$3,552,653</td><td class="num">18.72%</td><td class="num">$806.89</td><td class="num">$259.20</td><td class="num">60.37%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">CLV Pareto Concentration by Decile (10 = Top)</h2>
+              <p class="card-sub">Top decile contributes 38.42% ($7.29M) vs. bottom decile 0.47% ($89.7K)</p>
+            </div>
+          </div>
+          <div id="decileBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: RETENTION & COHORTS -->
+    <section id="tab-cohort" class="panel">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Month 1 Retention</div><div class="kpi-val">14.14%</div><div class="kpi-sub">23 uncensored cohorts</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Month 2 Rebound</div><div class="kpi-val">20.54%</div><div class="kpi-sub">22 uncensored cohorts</div></div>
+        <div class="kpi-card"><div class="kpi-label">Month 6 Retention</div><div class="kpi-val">21.77%</div><div class="kpi-sub">18 uncensored cohorts</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Month 12 Retention</div><div class="kpi-val">19.20%</div><div class="kpi-sub">12 uncensored cohorts</div></div>
+        <div class="kpi-card"><div class="kpi-label">Avg Reorder Interval</div><div class="kpi-val">116.1d</div><div class="kpi-sub">Corporate: 102.6d</div></div>
+      </div>
+      <div class="grid-3-wide">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">2024 Monthly Cohort Retention Matrix (M0–M6, %)</h2>
+              <p class="card-sub">H1 organic cohorts sustain 30–38% retention; Q4 holiday promo cohorts drop to 8–12%</p>
+            </div>
+          </div>
+          <div id="cohortWrap" class="scroll-x"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Ever-Returning Rate by First Category</h2>
+              <p class="card-sub">Uncensored cohorts (2024-01 to 2025-06, &ge; 6 mo window)</p>
+            </div>
+          </div>
+          <div id="acqCatBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: PRODUCT & RETURNS -->
+    <section id="tab-prod" class="panel">
+      <div class="kpi-grid">
+        <div class="kpi-card blue"><div class="kpi-label">Gross Completed Sales</div><div class="kpi-val">$19.78M</div><div class="kpi-sub">Before return deductions</div></div>
+        <div class="kpi-card"><div class="kpi-label">Net Units Sold</div><div class="kpi-val">205,413</div><div class="kpi-sub">213,332 delivered &minus; 7,919 returned</div></div>
+        <div class="kpi-card coral"><div class="kpi-label">Unit Return Rate</div><div class="kpi-val">3.71%</div><div class="kpi-sub">$800,362.58 revenue lost</div></div>
+        <div class="kpi-card coral"><div class="kpi-label">Apparel Return Rate</div><div class="kpi-val">9.51%</div><div class="kpi-sub">40.2% of all returned units</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Cancellation Rate</div><div class="kpi-val">3.61%</div><div class="kpi-sub">2,276 cancelled orders</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Top 10 Products by Net Units Sold</h2>
+              <p class="card-sub">All top 10 volume leaders are Beauty &amp; Personal Care replenishment SKUs</p>
+            </div>
+          </div>
+          <div id="topQtyProducts"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Unit Return Rate % by Category</h2>
+              <p class="card-sub">Top reasons: Size/Fit Issue (29.08%), Defective/Damaged (23.31%, $246.8K)</p>
+            </div>
+          </div>
+          <div id="returnBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: RFM & STRATEGY -->
+    <section id="tab-rfm" class="panel">
+      <div class="kpi-grid">
+        <div class="kpi-card coral"><div class="kpi-label">At Risk Exposure</div><div class="kpi-val">$6.37M</div><div class="kpi-sub">3,891 customers (33.57% rev)</div></div>
+        <div class="kpi-card"><div class="kpi-label">Champions</div><div class="kpi-val">1,777</div><div class="kpi-sub">$4.52M (23.81% rev, 7.2 ord)</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Loyal Customers</div><div class="kpi-val">4,659</div><div class="kpi-sub">$5.07M (26.70% rev)</div></div>
+        <div class="kpi-card"><div class="kpi-label">New &amp; Promising</div><div class="kpi-val">3,221</div><div class="kpi-sub">$1.25M (avg 43.8d recency)</div></div>
+      </div>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">RFM Behavioral Segmentation &amp; Action Playbook</h2>
+            <p class="card-sub">Snapshot: 2025-12-31 | NTILE(5) scoring across all 18,237 active customers ($18,974,742.08)</p>
+          </div>
+        </div>
+        <div class="scroll-x">
+          <table>
+            <thead><tr><th>RFM Segment</th><th class="num">Customers</th><th class="num">Net Revenue</th><th class="num">Rev Share</th><th class="num">Avg CLV</th><th class="num">Avg Recency</th><th>Strategic Action</th></tr></thead>
+            <tbody id="rfmBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge b-p0">P0 &bull; Win-Back</span>
+          <h3 class="card-title" style="margin-top:8px;">Automated 90/150/210-Day At-Risk Reactivation</h3>
+          <p class="card-sub" style="margin-top:6px;font-size:13px;color:var(--text);">3,891 proven multi-order buyers ($1,637 avg CLV) average 315.9 days inactive. Trigger personalized category restock + 12–15% win-back incentives.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-p0">P0 &bull; Cross-Category Bridge</span>
+          <h3 class="card-title" style="margin-top:8px;">Electronics-to-Consumables Onboarding</h3>
+          <p class="card-sub" style="margin-top:6px;font-size:13px;color:var(--text);">Electronics drives 39.94% of revenue yet only 44.38% repeat rate (vs. 83.54% Beauty). Deploy Day-14/35 accessory &amp; Home Organization bundles.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-p1">P1 &bull; Margin Defense</span>
+          <h3 class="card-title" style="margin-top:8px;">Apparel Fit-Finder &amp; Electronics QC Audit</h3>
+          <p class="card-sub" style="margin-top:6px;font-size:13px;color:var(--text);">Apparel accounts for 40.2% of unit returns (9.51% rate). Roll out interactive sizing on top-returned SKUs and audit fragile Electronics packaging.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-p2">P1 / P2 &bull; Growth &amp; VIP</span>
+          <h3 class="card-title" style="margin-top:8px;">Corporate Concierge &amp; Q1 Holiday Reactivation</h3>
+          <p class="card-sub" style="margin-top:6px;font-size:13px;color:var(--text);">Launch B2B concierge reminders around Corporate's 103-day cycle, and target Q4 gift buyers during the Jan–Feb seasonal trough (0.73–0.75x).</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      NovaCart Retail Synthetic Analytics Case Study (2024–2025) &bull; Python + PostgreSQL/SQLite + Power BI (<code>.pbip</code>) &bull;
+      <a href="https://github.com/Guneev15/ecommerce-product-analytics" target="_blank" rel="noopener">View Source, SQL &amp; Power BI Project on GitHub</a>
+    </footer>
+  </main>
+
+  <script>
+    const MONTHLY = [
+      {m:"2024-01",o:1010,r:318676.51,aov:315.52,nw:318676.51,ret:0},{m:"2024-02",o:1131,r:386051.08,aov:341.34,nw:319913.57,ret:66137.51},
+      {m:"2024-03",o:1669,r:530880.59,aov:318.08,nw:367089.95,ret:163790.64},{m:"2024-04",o:2060,r:599651.48,aov:291.09,nw:361947.70,ret:237703.78},
+      {m:"2024-05",o:2662,r:815291.15,aov:306.27,nw:392584.39,ret:422706.76},{m:"2024-06",o:2504,r:728649.17,aov:290.99,nw:253565.17,ret:475084.00},
+      {m:"2024-07",o:2707,r:812413.35,aov:300.12,nw:232271.20,ret:580142.15},{m:"2024-08",o:2799,r:835237.45,aov:298.41,nw:207327.63,ret:627909.82},
+      {m:"2024-09",o:2827,r:859308.33,aov:303.96,nw:183337.60,ret:675970.73},{m:"2024-10",o:3040,r:968364.48,aov:318.54,nw:204542.36,ret:763822.12},
+      {m:"2024-11",o:3468,r:1058001.14,aov:305.08,nw:244058.75,ret:813942.39},{m:"2024-12",o:3616,r:1126926.22,aov:311.65,nw:273829.93,ret:853096.29},
+      {m:"2025-01",o:2837,r:868481.96,aov:306.13,nw:167683.18,ret:700798.78},{m:"2025-02",o:2400,r:761676.91,aov:317.37,nw:146030.60,ret:615646.31},
+      {m:"2025-03",o:3014,r:955429.92,aov:317.00,nw:197964.69,ret:757465.23},{m:"2025-04",o:2828,r:900601.11,aov:318.46,nw:231922.92,ret:668678.19},
+      {m:"2025-05",o:3016,r:974088.53,aov:322.97,nw:223196.78,ret:750891.75},{m:"2025-06",o:2683,r:881141.01,aov:328.42,nw:206076.04,ret:675064.97},
+      {m:"2025-07",o:2378,r:760369.73,aov:319.75,nw:208557.00,ret:551812.73},{m:"2025-08",o:2039,r:636247.11,aov:312.04,nw:216306.49,ret:419940.62},
+      {m:"2025-09",o:1994,r:615549.61,aov:308.70,nw:231027.53,ret:384522.08},{m:"2025-10",o:2172,r:690064.08,aov:317.71,nw:290077.29,ret:399986.79},
+      {m:"2025-11",o:2829,r:859413.66,aov:303.79,nw:388285.67,ret:471127.99},{m:"2025-12",o:3035,r:1032227.50,aov:340.11,nw:530700.79,ret:501526.71}
+    ];
+    const CAT_BY_YEAR = {
+      ALL: [
+        {name:"Electronics",rev:7577999.08,ret:3.74},{name:"Home & Kitchen",rev:4667596.13,ret:3.32},
+        {name:"Sports & Outdoors",rev:2211417.30,ret:4.13},{name:"Apparel & Footwear",rev:2114895.10,ret:9.51},
+        {name:"Beauty & Personal Care",rev:1750409.40,ret:1.49},{name:"Books & Media",rev:652425.07,ret:1.37}
+      ],
+      "2024": [
+        {name:"Electronics",rev:3498814.02},{name:"Home & Kitchen",rev:2367865.67},
+        {name:"Sports & Outdoors",rev:1022908.56},{name:"Apparel & Footwear",rev:917988.94},
+        {name:"Beauty & Personal Care",rev:899988.93},{name:"Books & Media",rev:331884.83}
+      ],
+      "2025": [
+        {name:"Electronics",rev:4079185.06},{name:"Home & Kitchen",rev:2299730.46},
+        {name:"Apparel & Footwear",rev:1196906.16},{name:"Sports & Outdoors",rev:1188508.74},
+        {name:"Beauty & Personal Care",rev:850420.47},{name:"Books & Media",rev:320540.24}
+      ]
+    };
+    const TOP_REV = [
+      ["CoreLink Classic Monitor Stand",470120.06],["PulseGear Smart Wireless Dock",441497.42],
+      ["EchoPure Everyday Bluetooth Speaker",411622.38],["PulseGear Classic Fast Charger",394562.57],
+      ["VoltEdge Classic USB-C Hub",345681.54],["ByteCraft Heritage USB-C Hub",334983.33],
+      ["NovaTech Smart Power Bank",326971.14],["NovaTech Everyday Monitor Stand",312678.89],
+      ["AeroTech Essential Wireless Dock",294859.03],["PureLiving Essential Storage Bin Set",291680.69]
+    ];
+    const TOP_QTY = [
+      ["DermaPure Classic Beard Balm Kit",1875],["SilkRoot Classic Scalp Scrub",1864],
+      ["VelvetLeaf Classic Vitamin C Drops",1818],["PureStrand Heritage Argan Hair Oil",1782],
+      ["AuraLab Everyday Travel Atomizer",1778],["CedarStone Essential Eau de Parfum",1775],
+      ["GlowBotanics Heritage Scalp Scrub",1768],["NoirEssence Smart Travel Atomizer",1763],
+      ["DermaPure Essential Barrier Moisturizer",1760],["AuraLab Compact Eau de Parfum",1732]
+    ];
+    const DOW = [
+      ["Sunday",2807002.39,14.79],["Saturday",2800524.78,14.76],["Friday",2763884.15,14.57],
+      ["Wednesday",2745847.00,14.47],["Tuesday",2640246.57,13.91],["Thursday",2630145.26,13.86],["Monday",2587091.93,13.63]
+    ];
+    const DECILES = [
+      [10,38.42,"$7.29M"],[9,18.70,"$3.55M"],[8,13.21,"$2.51M"],[7,9.62,"$1.83M"],[6,6.96,"$1.32M"],
+      [5,5.15,"$0.98M"],[4,3.66,"$0.69M"],[3,2.45,"$0.47M"],[2,1.35,"$0.26M"],[1,0.47,"$0.09M"]
+    ];
+    const COHORT_2024 = [
+      ["2024-01",100,21.0,35.9,30.6,37.8,32.9,33.4],["2024-02",100,21.8,34.3,31.7,34.9,32.6,35.7],
+      ["2024-03",100,21.8,38.0,31.4,34.6,33.5,31.4],["2024-04",100,22.4,36.5,30.3,35.6,33.4,33.0],
+      ["2024-05",100,21.4,36.2,31.4,34.2,33.9,34.8],["2024-06",100,18.5,26.7,22.7,24.7,30.3,27.1],
+      ["2024-07",100,16.6,23.5,25.0,25.3,25.8,21.6],["2024-08",100,15.9,18.0,23.4,20.4,19.2,13.9],
+      ["2024-09",100,14.3,20.9,21.1,14.9,11.2,16.3],["2024-10",100,14.1,15.9,11.2,8.9,12.0,10.8],
+      ["2024-11",100,14.5,11.7,7.6,10.9,10.1,9.9],["2024-12",100,8.3,8.1,9.7,9.2,12.1,9.9]
+    ];
+    const ACQ_CAT = [
+      ["Beauty & Personal Care",91.93],["Home & Kitchen",86.24],["Books & Media",84.92],
+      ["Sports & Outdoors",79.36],["Apparel & Footwear",69.97],["Electronics",64.00]
+    ];
+    const RFM = [
+      ["At Risk","3,891 (21.3%)","$6,369,555","33.57%","$1,637","315.9d","Urgent 90/150/210d win-back + 15% incentive"],
+      ["Loyal Customers","4,659 (25.6%)","$5,066,117","26.70%","$1,087","102.8d","Tiered loyalty points + replenishment bundles"],
+      ["Champions","1,777 (9.7%)","$4,518,599","23.81%","$2,543","45.4d","VIP early access + referral perks (no deep discounts)"],
+      ["New & Promising","3,221 (17.7%)","$1,250,769","6.59%","$388","43.8d","45-day 2nd-order onboarding sequence"],
+      ["Hibernating","2,030 (11.1%)","$1,132,002","5.97%","$558","362.3d","Low-cost automated reactivation drip"],
+      ["Need Attention","1,284 (7.0%)","$487,358","2.57%","$380","153.9d","Time-bound offer before 180d churn cliff"],
+      ["Lost Customers","1,375 (7.5%)","$150,343","0.79%","$109","373.8d","Suppress paid retargeting; organic email only"]
+    ];
+
+    const fmtM = v => "$" + (v / 1e6).toFixed(2) + "M";
+    const fmtK = v => "$" + (v / 1e3).toFixed(1) + "K";
+
+    function renderExec(period) {
+      const rows = period === "ALL" ? MONTHLY : MONTHLY.filter(d => d.m.startsWith(period));
+      const rev = rows.reduce((a, b) => a + b.r, 0);
+      const ord = rows.reduce((a, b) => a + b.o, 0);
+      const aov = rev / ord;
+      const cust = period === "ALL" ? "18,237" : (period === "2024" ? "10,092" : "15,544");
+      const subYoY = period === "ALL" ? "+9.91% YoY (2025 vs 2024)" : (period === "2025" ? "+9.91% vs FY 2024" : "Baseline Year");
+
+      const kpis = [
+        ["Total Net Revenue", fmtM(rev), subYoY, ""],
+        ["Qualifying Orders", ord.toLocaleString(), "Completed orders", "blue"],
+        ["Active Customers", cust, "Unique buyers", ""],
+        ["Average Order Value", "$" + aov.toFixed(2), "Net revenue / order", "blue"],
+        ["Repeat Rate (24m)", "60.79%", "85.11% of revenue", ""],
+        ["Mean CLV (24m)", "$1,040.45", "Median: $614.99", "blue"]
+      ];
+      document.getElementById("execKpis").innerHTML = kpis.map(([l, v, s, cls]) => `
+        <div class="kpi-card ${cls}">
+          <div class="kpi-label">${l}</div>
+          <div class="kpi-val">${v}</div>
+          <div class="kpi-sub">${s}</div>
+        </div>`).join("");
+
+      const maxR = Math.max(...rows.map(d => d.r));
+      const w = Math.max(600, rows.length * 30), h = 230, padL = 52, padB = 34, padT = 14;
+      const plotW = w - padL - 12, plotH = h - padB - padT;
+      const bw = Math.max(12, (plotW / rows.length) * 0.66);
+      let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;min-width:520px;display:block;">`;
+      [0, 0.5, 1].forEach(f => {
+        const y = padT + plotH * (1 - f);
+        svg += `<line x1="${padL}" y1="${y}" x2="${w-8}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+        svg += `<text x="${padL-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748B">${fmtM(maxR*f)}</text>`;
+      });
+      rows.forEach((d, i) => {
+        const x = padL + (i + 0.5) * (plotW / rows.length) - bw / 2;
+        const hRet = (d.ret / maxR) * plotH;
+        const hNew = (d.nw / maxR) * plotH;
+        const yRet = padT + plotH - hRet;
+        const yNew = yRet - hNew;
+        svg += `<g style="cursor:pointer" onmouseenter="showMonth('${d.m}',${d.r},${d.o},${d.aov},${d.ret},${d.nw})">
+          <rect x="${x}" y="${yRet}" width="${bw}" height="${hRet}" rx="2" fill="#16A6A1"/>
+          <rect x="${x}" y="${yNew}" width="${bw}" height="${hNew}" rx="2" fill="#14213D"/>
+        </g>`;
+        if (rows.length <= 12 || i % 3 === 0) {
+          svg += `<text x="${x+bw/2}" y="${h-10}" text-anchor="middle" font-size="11" fill="#64748B">${d.m.slice(2)}</text>`;
+        }
+      });
+      svg += `</svg>`;
+      document.getElementById("monthlyChartWrap").innerHTML = svg;
+
+      const cats = CAT_BY_YEAR[period];
+      const catTot = cats.reduce((a, b) => a + b.rev, 0);
+      const maxCat = cats[0].rev;
+      document.getElementById("catPeriodSub").textContent = (period === "ALL" ? "24-month" : "FY " + period) + " net revenue & share";
+      document.getElementById("catBars").innerHTML = cats.map(c => `
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-name">${c.name}</span><span class="bar-num">${fmtM(c.rev)} (${(c.rev/catTot*100).toFixed(1)}%)</span></div>
+          <div class="track"><div class="fill navy" style="width:${(c.rev/maxCat*100).toFixed(1)}%"></div></div>
+        </div>`).join("");
+    }
+
+    window.showMonth = (m, r, o, aov, ret, nw) => {
+      document.getElementById("monthHover").textContent =
+        `${m} | Total: $${Math.round(r).toLocaleString()} (Returning: $${Math.round(ret).toLocaleString()}, New: $${Math.round(nw).toLocaleString()}) | Orders: ${o.toLocaleString()} | AOV: $${aov.toFixed(2)}`;
+    };
+
+    function renderStatic() {
+      const maxTopR = TOP_REV[0][1];
+      document.getElementById("topRevProducts").innerHTML = TOP_REV.map(([n, v]) => `
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-name">${n}</span><span class="bar-num">${fmtK(v)}</span></div>
+          <div class="track"><div class="fill teal" style="width:${(v/maxTopR*100).toFixed(1)}%"></div></div>
+        </div>`).join("");
+
+      const maxDow = DOW[0][1];
+      document.getElementById("dowBars").innerHTML = DOW.map(([d, v, s]) => `
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-name">${d}</span><span class="bar-num">${fmtM(v)} (${s}%)</span></div>
+          <div class="track"><div class="fill" style="width:${(v/maxDow*100).toFixed(1)}%"></div></div>
+        </div>`).join("");
+
+      document.getElementById("decileBars").innerHTML = DECILES.map(([d, s, amt]) => `
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-name">Decile ${d}</span><span class="bar-num">${s}% (${amt})</span></div>
+          <div class="track"><div class="fill ${d>=9?'teal':'navy'}" style="width:${(s/38.42*100).toFixed(1)}%"></div></div>
+        </div>`).join("");
+
+      let ctbl = `<table><thead><tr><th>Cohort</th><th class="center">M0</th><th class="center">M1</th><th class="center">M2</th><th class="center">M3</th><th class="center">M4</th><th class="center">M5</th><th class="center">M6</th></tr></thead><tbody>`;
+      COHORT_2024.forEach(row => {
+        ctbl += `<tr><td class="num" style="text-align:left;font-weight:700;">${row[0]}</td>`;
+        row.slice(1).forEach((val, idx) => {
+          const alpha = idx === 0 ? 0.28 : Math.min(0.32, val / 100);
+          ctbl += `<td class="center" style="background:rgba(22,166,161,${alpha.toFixed(2)});">${val.toFixed(1)}%</td>`;
+        });
+        ctbl += `</tr>`;
+      });
+      document.getElementById("cohortWrap").innerHTML = ctbl + `</tbody></table>`;
+
+      document.getElementById("acqCatBars").innerHTML = ACQ_CAT.map(([c, v]) => `
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-name">${c}</span><span class="bar-num">${v.toFixed(2)}%</span></div>
+          <div class="track"><div class="fill ${v<72?'coral':'teal'}" style="width:${v}%"></div></div>
+        </div>`).join("");
+
+      const maxQ = TOP_QTY[0][1];
+      document.getElementById("topQtyProducts").innerHTML = TOP_QTY.map(([n, q]) => `
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-name">${n}</span><span class="bar-num">${q.toLocaleString()} units</span></div>
+          <div class="track"><div class="fill" style="width:${(q/maxQ*100).toFixed(1)}%"></div></div>
+        </div>`).join("");
+
+      const retSorted = [...CAT_BY_YEAR.ALL].sort((a, b) => b.ret - a.ret);
+      document.getElementById("returnBars").innerHTML = retSorted.map(c => `
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-name">${c.name}</span><span class="bar-num">${c.ret.toFixed(2)}%</span></div>
+          <div class="track"><div class="fill ${c.ret>5?'coral':'teal'}" style="width:${(c.ret/10*100).toFixed(1)}%"></div></div>
+        </div>`).join("");
+
+      document.getElementById("rfmBody").innerHTML = RFM.map(r => `
+        <tr>
+          <td><strong>${r[0]}</strong></td>
+          <td class="num">${r[1]}</td>
+          <td class="num">${r[2]}</td>
+          <td class="num"><strong>${r[3]}</strong></td>
+          <td class="num">${r[4]}</td>
+          <td class="num">${r[5]}</td>
+          <td>${r[6]}</td>
+        </tr>`).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+    document.getElementById("periodFilter").addEventListener("change", e => renderExec(e.target.value));
+    renderStatic();
+    renderExec("ALL");
+  </script>
+</body>
+</html>

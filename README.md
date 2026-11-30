@@ -1,5 +1,7 @@
 # E-Commerce Product Analytics: Customer Behaviour, Retention & Revenue Intelligence
 
+> **Live Interactive Dashboard**: https://guneev15.github.io/ecommerce-product-analytics/
+
 An end-to-end, production-style Business Intelligence and SQL Analytics system analyzing **127,565 cleaned transactional line items** (`60,718` qualifying orders, `18,237` active customers, `\$18.97M` net revenue) across 24 months (`2024-01-01` to `2025-12-31`).
 
 ---
