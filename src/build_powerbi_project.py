@@ -441,11 +441,11 @@ def make_vc(
 
 def make_textbox(name: str, x: float, y: float, w: float, h: float, z: int, heading: str, sub: str = "") -> dict:
     paragraphs = [{
-        "textRuns": [{"value": heading, "textStyle": {"fontWeight": "bold", "fontSize": "16pt", "color": "#FFFFFF"}}]
+        "textRuns": [{"value": heading, "textStyle": {"fontWeight": "bold", "fontSize": "14pt", "color": "#FFFFFF"}}]
     }]
     if sub:
         paragraphs.append({
-            "textRuns": [{"value": sub, "textStyle": {"fontSize": "10pt", "color": "#CBD5E1"}}]
+            "textRuns": [{"value": sub, "textStyle": {"fontSize": "9pt", "color": "#CBD5E1"}}]
         })
     cfg = {
         "name": det_uuid("tb." + name),
@@ -471,6 +471,10 @@ def kpi_card(name: str, x: float, y: float, w: float, h: float, z: int, measure_
         projections={"Values": [{"queryRef": qref}]},
         entities=["_Measures"],
         selects=[{**msr_ref(measure_name), "Name": qref}],
+        objects={
+            "labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "24D"}}}}}],
+            "categoryLabels": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
+        },
     )
 
 
@@ -577,7 +581,7 @@ def build_report() -> None:
         xy_chart("p1_c3", 856, 184, 408, 256, 13, "donutChart", "Revenue Share by Category", "dim_products", "category", ["Total Revenue"]),
 
         xy_chart("p1_c4", 16, 450, 410, 256, 14, "clusteredBarChart", "Net Revenue by Category", "dim_products", "category", ["Total Revenue"]),
-        xy_chart("p1_c5", 436, 450, 410, 256, 15, "stackedColumnChart", "New vs. Returning Customer Revenue", "dim_date", "year_month", ["Returning Customer Revenue", "New Customer Revenue"], sort_desc_first=False),
+        xy_chart("p1_c5", 436, 450, 410, 256, 15, "columnChart", "New vs. Returning Customer Revenue", "dim_date", "year_month", ["Returning Customer Revenue", "New Customer Revenue"], sort_desc_first=False),
         xy_chart("p1_c6", 856, 450, 408, 256, 16, "clusteredBarChart", "Top 10 Products by Net Revenue", "dim_products", "product_name", ["Total Revenue"], top_n=10),
     ]
 

@@ -65,12 +65,19 @@ def validate_report_json() -> dict:
     table_cols, measures = collect_tmdl_symbols()
     total_visuals = 0
 
+    valid_visual_types = {
+        "textbox", "slicer", "card", "lineChart", "clusteredColumnChart",
+        "columnChart", "clusteredBarChart", "barChart", "donutChart",
+        "pieChart", "pivotTable", "tableEx", "scatterChart", "areaChart",
+    }
+
     for sec in sections:
         assert sec["width"] == 1280 and sec["height"] == 720, f"Page {sec['displayName']} is not 16:9 1280x720"
         for vc in sec["visualContainers"]:
             total_visuals += 1
             cfg = json.loads(vc["config"])
             sv = cfg["singleVisual"]
+            assert sv["visualType"] in valid_visual_types, f"Unsupported visualType '{sv['visualType']}' on {sec['displayName']}"
             pq = sv.get("prototypeQuery", {})
             alias_to_entity = {f["Name"]: f["Entity"] for f in pq.get("From", [])}
 
